@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Add bounded learned-spell execution with Schema validation, deterministic
+  resource/range/duration policies, host authority gates and one-shot fenced
+  proposals. Preserve academy authoring contracts and Identify Mark balance.
+
 - **Added**
   - (placeholder)
 

@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.2.0] - 2026-12-23
+
 - Add bounded learned-spell execution with Schema validation, deterministic
   resource/range/duration policies, host authority gates and one-shot fenced
   proposals. Preserve academy authoring contracts and Identify Mark balance.
@@ -252,3 +266,4 @@ All notable changes to this project will be documented in this file.
 [0.1.14]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.1.14
 [0.1.15]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.1.15
 [0.1.16]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.1.16
+[0.2.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.2.0

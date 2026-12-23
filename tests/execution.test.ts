@@ -67,4 +67,16 @@ describe("learned-spell execution", () => {
     for (const invalid of [null, {}, { ...request(), type: undefined }, { ...request(), cost: 0 }, { ...request(), expectedRevision: -1 }, { ...request(), caster: { ...caster(), memory: 0 } }, { ...request(), targets: Array(257).fill(request().targets[0]) }]) expect(engine.evaluate(invalid)).toMatchObject({ status: "rejected", reason: "invalid-request" });
     expect(engine.describe("unknown", caster())).toBeNull();
   });
+  it("rejects invalid registries, duplicate target facts, invalid current state and malformed commit gates", () => {
+    const d = definition(), engine = createSpellcraftEngine([d]);
+    for (const registry of [null, [], Array(257).fill(d)]) expect(() => createSpellcraftEngine(registry as never)).toThrow("invalid-spell-declaration");
+    expect(() => createSpellcraftEngine([{ ...d, range: { ...d.range, hidden: 1 } }])).toThrow("invalid-spell-declaration");
+    expect(engine.describe(d.spellId, { ...caster(), memory: 0 })).toBeNull();
+    expect(engine.evaluate({ ...request(), targets: [...request().targets, ...request().targets] })).toMatchObject({ reason: "invalid-request" });
+    expect(engine.evaluate({ ...request(), caster: { ...caster(), mastery: 10 } })).toMatchObject({ reason: "invalid-request" });
+    expect(engine.evaluate({ ...request(), caster: { ...caster(), chaos: 101 } })).toMatchObject({ reason: "invalid-request" });
+    expect(engine.commit(null, caster(), admission)).toMatchObject({ reason: "invalid-proposal" });
+    for (const current of [null, { ...caster(), memory: 0 }]) expect(engine.commit(engine.evaluate(request()), current, admission)).toMatchObject({ reason: "invalid-request" });
+    for (const gate of [null, {}, { ...admission, cancelled: "no" }]) expect(engine.commit(engine.evaluate(request()), caster(), gate as never)).toMatchObject({ reason: "invalid-request" });
+  });
 });

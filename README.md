@@ -32,6 +32,29 @@ npm install @plasius/spellcraft
 - privacy-safe specialization payloads and spellcraft throughput assumptions
 - specialization decision telemetry records
 - performance budget metadata for decision evaluation paths
+- deterministic execution of already learned, host-authored spells
+
+## Learned spell execution
+
+`createSpellcraftEngine(declarations)` validates a bounded authored registry.
+`describe(spellId, stats)` returns read-only cost, range and duration;
+`evaluate(request)` checks host-resolved learned skills, MCC readiness, visible
+targets, resource limits, revision/focus, cancellation and the current rollout
+and capability decisions. The registered effect identifier selects host code;
+declarations contain no executable expressions or model-generated resource math.
+
+Call `commit(proposal, currentCaster, admission)` with the latest caster and
+`{ featureFlagEnabled, capabilityAllowed, cancelled }` decisions. Only a proposal
+minted by that engine instance can commit, once. A rejected commit consumes it.
+The result contains the next caster and effect parameters, without changing the
+world. The authenticated host must recheck current world/target authority and
+atomically apply that state, its registered effect and the actor settlement.
+Do not persist proposals or treat browser-provided caster facts as authority.
+
+This path executes learned spells; it does not grant skills or bypass academy
+authoring gates. Hosts evaluate `isekai.spellcraft.enabled` remotely. A library
+installation does not enable companion spell UI or change any live control.
+See [the execution decision](docs/adrs/adr-0004-learned-spell-execution.md).
 
 ## Player System Handoff
 

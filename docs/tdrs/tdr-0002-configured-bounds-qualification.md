@@ -3,6 +3,11 @@
 Design before source, Story site2610 / Feature2604 / Epic2602. Inherit stored
 knowledge-off for actor integration; preserve the separate existing casting gate.
 
+Large-snapshot red tests exposed the fixed shared Schema complexity budget.
+Schema110/PR111 owns its proper generic fix. Await the qualified public release,
+then create request/caster strict schemas once per engine with the ADR0005 copied
+derived budget. Do not adopt unpublished source or omit validation to turn green.
+
 Requirements-first cases:
 
 - Default256 behavior remains; explicit small/larger independent bounds reject

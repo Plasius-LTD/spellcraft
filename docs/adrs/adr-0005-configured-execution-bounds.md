@@ -25,8 +25,15 @@ configuration before use. Intrinsic implementation ceilings65536/65536/4096
 bound allocations, not agreed production limits or MCC balance.
 
 Bind request/caster array bounds to each engine's copied limits before invoking
-the existing shared Schema validators. Reuse those schemas rather than rebuild
-them per engine; no entry point may skip its explicit count guard. All earlier field,
+Schema validators; no entry point may skip its explicit count guard. Requirements-
+first tests exposed Schema's fixed10000-node strict budget even in public1.5.10.
+Upstream Schema110/PR111 adds copied bounded strictValidationLimits; consume only
+its qualified released version. Construct the two caster/request schemas once per
+engine with maxNodes=max(10000,maxKnownSpellIds+6*maxTargets+128),maxDepth256.
+This conservatively accounts for every known ID, each complete target record and
+the fixed envelope while keeping legacy allocation guards for default bounds.
+Declaration/stats schemas remain shared. No per-request schema construction,
+selected-spell projection, chunk omission or strip-mode workaround. All earlier field,
 target, authorization, cancellation, resource, focus, stale-state and proposal
 ownership checks remain. Do not truncate declarations, target facts or learned
 IDs; reject overflow explicitly. A returned caster preserves every known ID.

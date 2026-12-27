@@ -68,12 +68,19 @@ invalid-request outcomes without getter execution or thrown details; local cover
 is now100% across all metrics. Retain that original external failure; final exact-
 head CI/patch checks still must pass. No threshold or required check was lowered.
 
-Source CI/review and the existing Spellcraft54 owner decision remain gates.
-The concrete prospective policy is configured-bounds-release-safeguards.json;
-its status is proposed, not applied. Training's approval is not silently reused.
-Keep54/37 historical evidence gaps open. No merge, main/environment controls,
-release/tag changes or live game dependency adoption before explicit disposition
-and normal protected main/cd.yml/production/exact public-artifact qualification.
-Native MCC laws/practice/mastery and current world authority remain site2618/
-runtime42. Semantic interpretation/fresh held-outs remain ai72/ai-game154. This
-shared prerequisite does not finish the Digital Actor suite.
+The owner explicitly approved prospective safeguards and instructed normal merge
+of PR59, CI/publication verification and continuation. Native readbacks at
+10:56:32UTC on27December2026 verify strict required main checks from GitHub Actions,
+resolved threads/admin enforcement/no force push or deletion, and production
+main-only publication with zephod111r named approval via authorised proxy.
+Production admin bypass is disabled. Exact settings and the owner decision are
+recorded in configured-bounds-release-safeguards.json. Historical54/37 remain open;
+no old tags, packages, approvals or release evidence are retrospectively changed.
+
+Runtime source/installed-candidate hashes are unchanged. Final documented source
+CI/review, normal protected merge, exact mainCI and approved main/cd.yml/production
+publication/exact public-artifact qualification still precede closure. No live
+game dependency adoption or actor flag activation is included. Native MCC laws/
+practice/mastery and current world authority remain site2618/runtime42. Semantic
+interpretation/fresh held-outs remain ai72/ai-game154. This shared prerequisite
+does not finish the Digital Actor suite.

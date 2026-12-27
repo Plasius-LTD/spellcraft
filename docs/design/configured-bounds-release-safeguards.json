@@ -1,5 +1,5 @@
 {
-  "status": "proposed-owner-decision-required",
+  "status": "approved-and-applied-prospectively",
   "task": "spellcraft58",
   "relatedHistoricalEvidenceTask": "spellcraft54",
   "scope": "Prospective releases only; no historical approval or acceptance is implied.",
@@ -7,8 +7,14 @@
     "required_status_checks": {
       "strict": true,
       "checks": [
-        { "context": "build-test", "app_id": 15368 },
-        { "context": "Public artifact integrity", "app_id": 15368 }
+        {
+          "context": "build-test",
+          "app_id": 15368
+        },
+        {
+          "context": "Public artifact integrity",
+          "app_id": 15368
+        }
       ]
     },
     "enforce_admins": true,
@@ -30,11 +36,24 @@
   "productionEnvironment": {
     "wait_timer": 0,
     "prevent_self_review": false,
-    "reviewers": [{ "type": "User", "id": 19733117 }],
-    "deployment_branch_policy": { "protected_branches": false, "custom_branch_policies": true }
+    "reviewers": [
+      {
+        "type": "User",
+        "id": 19733117
+      }
+    ],
+    "deployment_branch_policy": {
+      "protected_branches": false,
+      "custom_branch_policies": true
+    },
+    "can_admins_bypass": false
   },
-  "productionBranchPolicy": { "name": "main", "type": "branch" },
-  "reviewEvidence": "Transparent source-bound implementation review; zero native required approvals does not imply independent human approval. Named production reviewer zephod111r using the authorised proxy only if explicitly approved for this repository.",
+  "productionBranchPolicy": {
+    "name": "main",
+    "type": "branch"
+  },
+  "reviewEvidence": "Transparent source-bound implementation review; zero native required approvals does not imply independent human approval. Named production reviewer zephod111r using the explicitly approved proxy for prospective Spellcraft publication; no admin bypass.",
   "release": "Normal protected source and metadata merges, exact successful mainCI, main/cd.yml/production OIDC, inspected immutable package/SBOM, registry/provenance/signatures/installed consumers. No local publish, old tag rewriting or republishing.",
-  "ownerDecision": null
+  "ownerDecision": "Apply the prospective Spellcraft safeguards and keep the historical gap open. Then merge PR #59, verify CI and publication, and continue.",
+  "verifiedAtUtc": "2026-12-27T10:56:32.124362+00:00"
 }

@@ -1,6 +1,6 @@
 # ADR0005: Configurable registry and learned-spell bounds
 
-Status: Accepted for isolated preparation; prospective release controls pending.
+Status: Accepted; prospective release controls explicitly owner-approved and applied on 27 December 2026. Historical54/37 gaps remain open.
 Story site2610 / Feature2604 / Epic2602; downstream site2618, related AI72/Story2614.
 Inherit harmony.actor.knowledge.enabled(default off) for actor adoption; retain
 the existing isekai.spellcraft.enabled casting authority contract unchanged.
@@ -70,7 +70,7 @@ All model/.90/full250ms/exact-clear/zero-wrong gates remain unchanged.
 Source requires tests/strict changed-test types/lint/build/pack/audit, all coverage
 metrics>=80% and every changed executable/config in real combined LCOV, docs and
 source CI/review. Existing spellcraft54 records historical protected-merge/approval
-gaps and forbids implicit settings/tag/approval changes. Prepare concrete future
-controls for owner disposition; keep those historical gaps open. No merge/release
+gaps and forbids implicit settings/tag/approval changes. The owner explicitly approved the concrete future controls; native readbacks verify
+their application, including no production admin bypass. Keep historical gaps open. No merge/release
 or live adoption before prospective controls and approved main/cd.yml/production,
 exact main CI and public artifact qualification. Actor controls stay off.

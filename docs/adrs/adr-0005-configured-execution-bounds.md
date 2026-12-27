@@ -24,7 +24,9 @@ options, never coerce/default malformed settings or execute accessors. Copy the
 configuration before use. Intrinsic implementation ceilings65536/65536/4096
 bound allocations, not agreed production limits or MCC balance.
 
-Compile the request/caster Schema array bounds per engine. All earlier field,
+Bind request/caster array bounds to each engine's copied limits before invoking
+the existing shared Schema validators. Reuse those schemas rather than rebuild
+them per engine; no entry point may skip its explicit count guard. All earlier field,
 target, authorization, cancellation, resource, focus, stale-state and proposal
 ownership checks remain. Do not truncate declarations, target facts or learned
 IDs; reject overflow explicitly. A returned caster preserves every known ID.

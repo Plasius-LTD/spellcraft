@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Add copied host-configurable declaration, complete learned-ID and target bounds
+  while retaining 256 defaults, strict validation and every learned ability.
+- Use linear known-set membership with unchanged order-independent equality,
+  returned knowledge order and one-use proposal/current-authority checks.
+- Strengthen every coverage floor to 80% and execute the owning config in native
+  combined LCOV alongside source coverage.
+
 - **Added**
   - (placeholder)
 

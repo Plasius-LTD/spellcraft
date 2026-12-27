@@ -31,6 +31,8 @@
     "prepare": "npm run build",
     "clean": "rimraf dist",
     "test:coverage": "vitest run --coverage",
+    "test:tooling": "node --experimental-test-coverage --test-coverage-include=vitest.config.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=.tooling-lcov.info --test tests/tooling.test.mjs",
+    "posttest:coverage": "npm run test:tooling && node -e \"const fs=require('node:fs');fs.appendFileSync('coverage/lcov.info',fs.readFileSync('.tooling-lcov.info'));\"",
     "pack:check": "node scripts/verify-public-package.cjs",
     "prepublishOnly": "npm run build && npm run pack:check"
   },
@@ -90,6 +92,6 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@plasius/schema": "1.5.8"
+    "@plasius/schema": "1.6.0"
   }
 }

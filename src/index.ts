@@ -1,5 +1,5 @@
 export { createSpellcraftEngine } from "./execution.js";
-export type { SpellcraftDeclaration, SpellcraftCaster, SpellcraftTarget, SpellcraftCastRequest, SpellcraftParameters, SpellcraftRejection, SpellcraftRejected, SpellcraftProposal, SpellcraftCommitted, SpellcraftAdmission } from "./execution.js";
+export type { SpellcraftDeclaration, SpellcraftCaster, SpellcraftTarget, SpellcraftCastRequest, SpellcraftParameters, SpellcraftRejection, SpellcraftRejected, SpellcraftProposal, SpellcraftCommitted, SpellcraftAdmission, SpellcraftEngineLimits } from "./execution.js";
 
 export interface PackageDescriptor {
   readonly packageName: string;

@@ -37,6 +37,29 @@ npm install @plasius/spellcraft
 ## Learned spell execution
 
 `createSpellcraftEngine(declarations)` validates a bounded authored registry.
+Omitting limits retains the 256-declaration/known-ID/target defaults. Hosts can
+set independent allocation bounds when building an engine:
+
+```ts
+const engine = createSpellcraftEngine(declarations, {
+  maxDeclarations: 30000,
+  maxKnownSpellIds: 30000,
+  maxTargets: 4096,
+});
+```
+
+All three fields are required positive safe integers when supplied. Intrinsic
+ceilings are 65536 declarations, 65536 known IDs and 4096 target facts; these
+bound library allocations and are not fixed game balancing or population limits.
+Settings are copied, so changing the caller's object cannot reconfigure an engine.
+Overflow rejects without truncating. Pass the complete authenticated learned set;
+selecting only the requested spell would lose knowledge when committing returned
+state. Known-set equality is order-independent, while returned knowledge retains
+its original order. Build/register policies outside the request path where the
+host can do so safely; any construction performed after a request arrives counts
+against its original deadline. These bounds neither interpret language nor grant
+learned abilities, consent, world authority or calibrated confidence.
+
 `describe(spellId, stats)` returns read-only cost, range and duration;
 `evaluate(request)` checks host-resolved learned skills, MCC readiness, visible
 targets, resource limits, revision/focus, cancellation and the current rollout
@@ -55,6 +78,7 @@ This path executes learned spells; it does not grant skills or bypass academy
 authoring gates. Hosts evaluate `isekai.spellcraft.enabled` remotely. A library
 installation does not enable companion spell UI or change any live control.
 See [the execution decision](docs/adrs/adr-0004-learned-spell-execution.md).
+See also [configured bounds](docs/adrs/adr-0005-configured-execution-bounds.md).
 
 ## Player System Handoff
 

@@ -35,6 +35,9 @@ Keep request/caster schemas shared and create them once with an explicit bounded
 budget of maxNodes=65536+6*4096+128,maxDepth256, derived from intrinsic allocation
 ceilings. This covers every complete supported snapshot; copied per-engine count
 guards still enforce default256 or configured capacities before either schema.
+Read count-bearing input properties through own data descriptors, without running
+getters; leave whole-value/member checks to Schema. Recheck counts on the detached
+validated output so changing proxy descriptors cannot escape per-engine bounds.
 The larger strict complexity allocation applies only to these two Spellcraft
 schemas, not unrelated Schema/feedback defaults. Declarations/stats stay shared.
 No per-engine/per-request schema registration or construction,

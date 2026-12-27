@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.0] - 2026-12-27
+
 - Add copied host-configurable declaration, complete learned-ID and target bounds
   while retaining 256 defaults, strict validation and every learned ability.
 - Use linear known-set membership with unchanged order-independent equality,
@@ -274,3 +288,4 @@ All notable changes to this project will be documented in this file.
 [0.1.15]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.1.15
 [0.1.16]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.1.16
 [0.2.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.2.0
+[0.3.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.3.0

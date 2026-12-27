@@ -28,11 +28,16 @@ Bind request/caster array bounds to each engine's copied limits before invoking
 Schema validators; no entry point may skip its explicit count guard. Requirements-
 first tests exposed Schema's fixed10000-node strict budget even in public1.5.10.
 Upstream Schema110/PR111 adds copied bounded strictValidationLimits; consume only
-its qualified released version. Construct the two caster/request schemas once per
-engine with maxNodes=max(10000,maxKnownSpellIds+6*maxTargets+128),maxDepth256.
-This conservatively accounts for every known ID, each complete target record and
-the fixed envelope while keeping legacy allocation guards for default bounds.
-Declaration/stats schemas remain shared. No per-request schema construction,
+its qualified released version. Source review identified Schema's documented
+global registration on every createSchema call; per-engine schema construction
+would replace global contract references with whichever engine was built last.
+Keep request/caster schemas shared and create them once with an explicit bounded
+budget of maxNodes=65536+6*4096+128,maxDepth256, derived from intrinsic allocation
+ceilings. This covers every complete supported snapshot; copied per-engine count
+guards still enforce default256 or configured capacities before either schema.
+The larger strict complexity allocation applies only to these two Spellcraft
+schemas, not unrelated Schema/feedback defaults. Declarations/stats stay shared.
+No per-engine/per-request schema registration or construction,
 selected-spell projection, chunk omission or strip-mode workaround. All earlier field,
 target, authorization, cancellation, resource, focus, stale-state and proposal
 ownership checks remain. Do not truncate declarations, target facts or learned

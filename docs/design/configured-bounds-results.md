@@ -19,9 +19,10 @@ review refinements committed before their corresponding implementation changes.
 - Strict source/changed-test types, lint/build/pack and full dependency audit pass
   (0 vulnerabilities). Only the required Schema dependency moved1.5.8->1.6.0;
   its public release/source/main/CD/provenance qualification completed first.
-- Actual combined LCOV220/222 lines(99.10%),230/230 branches and51/51 functions;
-  Vitest statements99.25%. Both changed runtime files and the executed coverage
-  config are present. All owning floors are now80%; no excluded accuracy cases.
+- Actual combined LCOV222/222 lines,230/230 branches and51/51 functions;
+  Vitest statements268/268. Both changed runtime files and the executed coverage
+  config are present; all metrics100%. All owning floors are now80%; no excluded
+  accuracy cases.
 - Installed actual packed candidate ESM/CJS, strict .mts/.cts declarations and
   an executed browser bundle preserve complete learned sets and exact first/
   middle/last effects, and reject stale/unlearned/repeated proposals. Full audit
@@ -59,6 +60,13 @@ then1.6.0 was published/qualified before consumption. Additional failing-first
 regressions caught silently accepted symbol/hidden configuration, per-engine
 global schema replacement and early input accessor execution. All are fixed;
 strict Schema still validates every member, with no slicing/strip workaround.
+
+Native sourceCI52079134919 passed on9cea65a, while the separate Codecov patch
+check failed95.55% against its unchanged100% target. Two exception handlers lacked
+coverage. Added malformed revoked-proxy evaluate/commit cases proving controlled
+invalid-request outcomes without getter execution or thrown details; local coverage
+is now100% across all metrics. Retain that original external failure; final exact-
+head CI/patch checks still must pass. No threshold or required check was lowered.
 
 Source CI/review and the existing Spellcraft54 owner decision remain gates.
 The concrete prospective policy is configured-bounds-release-safeguards.json;

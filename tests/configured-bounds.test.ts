@@ -29,6 +29,9 @@ describe("configured complete spell execution bounds",()=>{
       const r=request();Object.defineProperty(r,key,{get,enumerable:true});
       expect(engine.evaluate(r)).toMatchObject({reason:'invalid-request'});
     }
+    const revoked=Proxy.revocable(caster(),{});revoked.revoke();
+    expect(engine.evaluate({...request(),caster:revoked.proxy})).toMatchObject({reason:'invalid-request'});
+    expect(engine.commit(engine.evaluate(request()),revoked.proxy,admission)).toMatchObject({reason:'invalid-request'});
     expect(get).not.toHaveBeenCalled();
   });
   it("does not replace globally registered contracts when constructing another engine",()=>{

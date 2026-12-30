@@ -1,0 +1,7 @@
+# Material response (#61)
+
+Story Plasius-LTD/plasius-ltd-site#2661 and #2655, Feature #2637. The host keeps current spellcraft and family rollout gates, evaluates admission, resolves first contact and commits settlement. Only the authority assigns a durable, increasing per-target sequence to each committed effect. Persist that assignment, the actor debit, target state and command result atomically. Reuse the original result on lost acknowledgements. Never assign a new sequence for a retry or accept a client hit. No storage, networking, clock, assets or renderer here.
+
+Use immutable integer state in simulation milliseconds. Advance the old burn first, up to remaining fuel, life or duration. Accept only an impact at the current clock with a new sequence. Consume blocked, missed and inert events too. Only the authored heat ID can light fuel. An active fire cannot stack or reset. Quenching retains unused fuel. Expiration without exhaustion permits a later ignition. A spent target stays spent. Persist the exact material profile version with state. A reconnect advances from the persisted clock and renders the remaining state without replaying admission or start audio. Treat an emitted transition as a hint for live observers only.
+
+The package does constant work independent of elapsed time. No remote flag or entitlement changes. Roll back via the prior package pin and keep the host route disabled during migration. No live deployment or 100-effect qualification is implied.

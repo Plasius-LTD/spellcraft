@@ -197,3 +197,20 @@ pinned npm 11.6.2. It is token-free and proceeds only while the prepared SHA
 is the exact `main` head after successful push-triggered CI. Do not dispatch CD
 until the npm trusted-publisher binding is verified.
 <!-- END PLASIUS RELEASE INTEGRITY -->
+
+## Authoritative material response
+
+After admission, resolve the first physical target on the host. Apply the committed result once at the current simulation time. Use zero fuel for inert materials. Damage and health are integer units selected by the host. One unit per millisecond could represent a thousandth of a hit point. Duration is rounded down to whole milliseconds with a one-hour maximum. An active fire never stacks or restarts.
+
+```ts
+import { advanceSpellMaterial, resolveSpellImpact, type SpellcraftCommitted, type SpellMaterialState } from "@plasius/spellcraft";
+const profile = { heatId: "heat", quenchId: "water", damagePerMs: 1 };
+export function applyHit(state: SpellMaterialState, nowMs: number, sequence: number, cast: SpellcraftCommitted) {
+  const current = advanceSpellMaterial(profile, state, nowMs);
+  return resolveSpellImpact(profile, current, { atMs: nowMs, sequence, contact: "hit", cast });
+}
+```
+
+Initialise each target with targetId, atMs, sequence 0, health, fuelMs and burnMs 0. Persist the profile version. Advance to the authoritative simulation clock even when a target is invisible or muted. A hit requires a matching target and clock and a strictly newer, stable target sequence. Misses and blocked casts consume their sequence without applying heat. Invalid and stale impacts leave state unchanged. Invalid state, profile or backwards advance throws RangeError. A spent or destroyed target cannot reignite.
+
+Only call this API with trusted host data. The host must enforce the existing capabilities, order events, and atomically store the settlement, target state and retry receipt. Return the previous receipt on duplicate requests. A new sequence for the same command would defeat replay protection. On reconnect advance from the last stored clock without replaying ignition audio. See [design and scope](docs/design/material-response.md).

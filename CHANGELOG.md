@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Resolve committed heat and quench impacts and advance finite fuel and damage on an absolute simulation clock (#61).
 
 - **Changed**
   - (placeholder)

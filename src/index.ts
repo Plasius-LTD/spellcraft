@@ -461,3 +461,6 @@ export function createSpellcraftGuidanceHandoff(
 
   return freezeReadonlyRecord(input);
 }
+
+export { advanceSpellMaterial, resolveSpellImpact } from "./material.js";
+export type { SpellMaterialProfile, SpellMaterialState, SpellImpact, SpellImpactResult } from "./material.js";

@@ -464,3 +464,4 @@ export function createSpellcraftGuidanceHandoff(
 
 export { advanceSpellMaterial, resolveSpellImpact } from "./material.js";
 export type { SpellMaterialProfile, SpellMaterialState, SpellImpact, SpellImpactResult } from "./material.js";
+export {createSpellComposer,type SpellStudy,type SpellForm} from "./composition.js";

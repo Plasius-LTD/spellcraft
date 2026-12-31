@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Add createSpellComposer for ordered learned layers and one-use spell reviews.
 
 - **Changed**
   - (placeholder)

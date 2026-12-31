@@ -214,3 +214,17 @@ export function applyHit(state: SpellMaterialState, nowMs: number, sequence: num
 Initialise each target with targetId, atMs, sequence 0, health, fuelMs and burnMs 0. Persist the profile version. Advance to the authoritative simulation clock even when a target is invisible or muted. A hit requires a matching target and clock and a strictly newer, stable target sequence. Misses and blocked casts consume their sequence without applying heat. Invalid and stale impacts leave state unchanged. Invalid state, profile or backwards advance throws RangeError. A spent or destroyed target cannot reignite.
 
 Only call this API with trusted host data. The host must enforce the existing capabilities, order events, and atomically store the settlement, target state and retry receipt. Return the previous receipt on duplicate requests. A new sequence for the same command would defeat replay protection. On reconnect advance from the last stored clock without replaying ignition audio. See [design and scope](docs/design/material-response.md).
+
+### Learned composition
+
+Register each authored form with `createSpellComposer`. Flatten its ordered
+layers as principle, behaviour, carrier and control IDs. Call
+`preview(study, ids, cast)` and, after explicit confirmation,
+`confirm(review, currentStudy, currentIds, currentCast)`. The trusted host
+supplies current learning, eligibility, fatigue, target visibility and caster
+state on both calls. A rejected confirmation consumes its review.
+
+Persist the ordered IDs, never a review object. The host must atomically
+commit the returned caster and applicable world change against the expected
+revision, deduplicate the decision and revalidate restored data. Registration
+does not teach a spell, authorize arbitrary combinations or mutate a world.

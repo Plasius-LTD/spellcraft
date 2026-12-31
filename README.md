@@ -217,7 +217,7 @@ Only call this API with trusted host data. The host must enforce the existing ca
 
 ### Learned composition
 
-Register each authored form with `createSpellComposer`. Flatten its ordered
+Register each authored form with `createSpellComposer(forms, limits?)`. Supply the same host-controlled `SpellcraftEngineLimits` as the cast engine for complete knowledge and target snapshots. Omitting them preserves the engine defaults. Flatten its ordered
 layers as principle, behaviour, carrier and control IDs. Call
 `preview(study, ids, cast)` and, after explicit confirmation,
 `confirm(review, currentStudy, currentIds, currentCast)`. The trusted host

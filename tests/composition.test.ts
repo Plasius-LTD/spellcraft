@@ -162,3 +162,32 @@ it("refuses invalid layer slots, ambiguous mappings and unsafe gates at registra
     ]),
   ).toThrow(/ambiguous/);
 });
+it("retains full host knowledge, form and target limits in preview and confirmation", () => {
+  const knownSpellIds = Array.from({ length: 30000 }, (_, i) => "skill-" + i);
+  knownSpellIds[29999] = "point-mark";
+  const request = { ...cast, caster: { ...cast.caster, knownSpellIds } };
+  expect(
+    createSpellComposer([form]).preview(context, parts, request),
+  ).toMatchObject({ reason: "invalid-request" });
+  const forms = Array.from({ length: 256 }, (_, i) => ({
+    ...form,
+    declaration: { ...declaration, spellId: "skill-" + i },
+    layers: [{ ...form.layers[0]!, control: "control-" + i }],
+  }));
+  const composer = createSpellComposer([...forms, form], {
+    maxDeclarations: 257,
+    maxKnownSpellIds: 30000,
+    maxTargets: 1,
+  });
+  const proposal = composer.preview(context, parts, request);
+  expect(proposal).toMatchObject({ status: "admitted", effectId: "reveal" });
+  expect(composer.confirm(proposal, context, parts, request)).toMatchObject({
+    status: "committed",
+  });
+  expect(
+    composer.preview(context, parts, {
+      ...request,
+      targets: [...cast.targets, { ...cast.targets[0], targetId: "another" }],
+    }),
+  ).toMatchObject({ reason: "invalid-request" });
+});

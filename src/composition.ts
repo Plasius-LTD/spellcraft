@@ -1,6 +1,7 @@
 import {
   createSpellcraftEngine,
   type SpellcraftCastRequest,
+  type SpellcraftEngineLimits,
   type SpellcraftDeclaration,
   type SpellcraftProposal,
   type SpellcraftRejected,
@@ -43,8 +44,14 @@ function signature(parts: readonly string[]) {
     return "";
   return JSON.stringify(parts);
 }
-export function createSpellComposer(forms: readonly SpellForm[]) {
-  const engine = createSpellcraftEngine(forms.map((f) => f.declaration));
+export function createSpellComposer(
+  forms: readonly SpellForm[],
+  limits?: SpellcraftEngineLimits,
+) {
+  const engine = createSpellcraftEngine(
+    forms.map((f) => f.declaration),
+    limits,
+  );
   const registry = new Map<
     string,
     { spellId: string; minimumMastery: number; maximumFatigue: number }

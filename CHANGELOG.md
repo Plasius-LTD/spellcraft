@@ -6,7 +6,21 @@ All notable changes to this project will be documented in this file.
 
 - **Added**
   - Prepare finite anchored coherence fields with exact local active/buffered conservation, fixed reviewed coverage and thread lifetime (#71).
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.6.0] - 2027-01-02
+
+- **Added**
   - Add edition-bound academy spell draft description and explicit inert save-candidate validation without casting or granting abilities (#67).
+  - Prepare evidence-bound versioned spellbook grant and revocation candidates with exact current definition projection and replay fencing (#69).
 
 - **Changed**
   - (placeholder)
@@ -321,3 +335,4 @@ All notable changes to this project will be documented in this file.
 [0.3.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.3.0
 [0.4.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.4.0
 [0.5.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.5.0
+[0.6.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.6.0

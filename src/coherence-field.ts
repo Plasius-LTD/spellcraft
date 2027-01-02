@@ -187,6 +187,7 @@ function copyRegion(region:CoherenceRegionV1):CoherenceRegionV1{
   return Object.freeze({...region,cells:Object.freeze(cells),field});
 }
 const clockKeys=["schemaVersion","expectedRevision","resultingRevision","atMs"] as const;
+const activationKeys=[...clockKeys,"sequence","expectedCasterRevision","regionId","fieldId","anchorId","anchorValidity","anchorMm","coveredCellIds","profile","cast"] as const;
 function checkClock(region:CoherenceRegionV1,request:CoherenceClockRequestV1,keys:readonly string[]):void{
   if(!data(request,keys)||request.schemaVersion!==1||!integer(request.expectedRevision)||
     !integer(request.resultingRevision)||request.resultingRevision!==request.expectedRevision+1||
@@ -209,8 +210,8 @@ function startDuration(region:CoherenceRegionV1,event:CoherenceActivationV1,prof
     cast.effect.targetId!==event.anchorId||cast.caster.concurrency!==region.threadCapacity)fail("identity-mismatch");
   if(event.expectedCasterRevision<region.lastCastRevision||cast.caster.revision!==event.expectedCasterRevision+1||
     cast.caster.revision<=region.lastCastRevision)fail("stale-cast");
-  const duration=Math.floor(cast.effect.seconds*1000),expiry=region.atMs+duration;
-  if(!integer(duration,1,MAX_DURATION_MS)||!integer(expiry,1))fail("invalid-input");
+  const duration=Math.round(cast.effect.seconds*1000),expiry=region.atMs+duration;
+  if(!integer(duration,1,MAX_DURATION_MS)||duration/1000!==cast.effect.seconds||!integer(expiry,1))fail("invalid-input");
   return expiry;
 }
 /** Pure anchored-field start preparation. The existing engine's commit is a
@@ -219,7 +220,7 @@ function startDuration(region:CoherenceRegionV1,event:CoherenceActivationV1,prof
 export function prepareAnchoredCoherenceFieldV1(region:CoherenceRegionV1,event:CoherenceActivationV1,options:{readonly signal?:AbortSignal}={}):CoherenceRegionV1{
   checkAbort(options.signal);
   const current=copyRegion(region);
-  checkClock(current,event,[...clockKeys,"sequence","expectedCasterRevision","regionId","fieldId","anchorId","anchorValidity","anchorMm","coveredCellIds","profile","cast"]);
+  checkClock(current,event,activationKeys);
   if(event.atMs!==current.atMs)fail("stale-clock");
   if(current.field!==null)fail("field-active");
   if(!integer(event.sequence)||!id(event.fieldId)||!id(event.anchorId)||!id(event.regionId))fail("invalid-input");
@@ -279,4 +280,101 @@ export function cancelAnchoredCoherenceFieldV1(region:CoherenceRegionV1,request:
   const result=release(Object.freeze({...current,revision:request.resultingRevision}),field,current.cells);
   checkAbort(options.signal);
   return result;
+}
+
+/** Self-attached mobile coherence, distinct from a fixed anchored field.
+ * Body and coverage are trusted current host state, not a teleport or player-
+ * supplied position. The host must update this and its actual body in one CAS. */
+export interface MobileCoherenceRegionV1 {
+  readonly schemaVersion:1;
+  readonly mode:"mobile-coherence";
+  readonly region:CoherenceRegionV1;
+  readonly bodyRevision:number;
+  readonly bodyPositionMm:PositionMm;
+}
+export interface MobileCoherenceMovementV1 extends CoherenceClockRequestV1 {
+  readonly actorId:string;
+  readonly fieldId:string;
+  readonly expectedBodyRevision:number;
+  readonly resultingBodyRevision:number;
+  readonly fromMm:PositionMm;
+  readonly toMm:PositionMm;
+  /** Independently verified by the host's authoritative loaded collision
+   * world. A blocked/missing path cannot be treated as valid movement. */
+  readonly path:"verified"|"blocked"|"missing";
+  readonly coveredCellIds:readonly string[];
+}
+const samePoint=(a:PositionMm,b:PositionMm)=>a.every((coordinate,i)=>coordinate===b[i]);
+/** Restore exact body/field/region binding; reject a fixed field or misplaced
+ * buffers. The region's existing conservation and state validator is shared. */
+export function restoreMobileCoherenceRegionV1(input:MobileCoherenceRegionV1):MobileCoherenceRegionV1{
+  if(!data(input,["schemaVersion","mode","region","bodyRevision","bodyPositionMm"])||
+    input.schemaVersion!==1||input.mode!=="mobile-coherence"||!integer(input.bodyRevision))fail("invalid-input");
+  const region=copyRegion(input.region),bodyPositionMm=point(input.bodyPositionMm);
+  if(region.field!==null&&(
+    region.field.anchorId!==region.actorId||!samePoint(region.field.anchorMm,bodyPositionMm)||
+    region.field.profile.threadCost!==2))fail("identity-mismatch");
+  return Object.freeze({...input,region,bodyPositionMm});
+}
+/** Canonical Mobile Mantle declares two sustained threads. Radius, rate,
+ * capacity and duration remain independently approved actual host inputs. */
+export function prepareMobileCoherenceFieldV1(input:MobileCoherenceRegionV1,event:CoherenceActivationV1,options:{readonly signal?:AbortSignal}={}):MobileCoherenceRegionV1{
+  checkAbort(options.signal);
+  const current=restoreMobileCoherenceRegionV1(input);
+  if(!data(event,activationKeys))fail("invalid-input");
+  const profile=copyProfile(event.profile);
+  if(event.anchorId!==current.region.actorId||!samePoint(point(event.anchorMm),current.bodyPositionMm)||profile.threadCost!==2)
+    fail("identity-mismatch");
+  const region=prepareAnchoredCoherenceFieldV1(current.region,event,options);
+  return Object.freeze({...current,region});
+}
+/** Advance the old coverage first, then change the body/coverage at the
+ * same authoritative instant. Departing cells recover their own buffer;
+ * overlap retains it; newly covered cells receive no retroactive suppression.
+ * There is no transferred/deleted chaos, extra cast or extra thread charge. */
+export function moveMobileCoherenceFieldV1(input:MobileCoherenceRegionV1,event:MobileCoherenceMovementV1,options:{readonly signal?:AbortSignal}={}):MobileCoherenceRegionV1{
+  checkAbort(options.signal);
+  const current=restoreMobileCoherenceRegionV1(input),region=current.region;
+  checkClock(region,event,[...clockKeys,"actorId","fieldId","expectedBodyRevision","resultingBodyRevision","fromMm","toMm","path","coveredCellIds"]);
+  if(!integer(event.expectedBodyRevision)||!integer(event.resultingBodyRevision)||
+    event.resultingBodyRevision!==event.expectedBodyRevision+1||!id(event.actorId)||!id(event.fieldId))fail("invalid-input");
+  if(event.expectedBodyRevision!==current.bodyRevision)fail("stale-revision");
+  const fromMm=point(event.fromMm),toMm=point(event.toMm);
+  if(event.actorId!==region.actorId||!samePoint(fromMm,current.bodyPositionMm))fail("identity-mismatch");
+  if(event.path!=="verified")fail("anchor-invalid");
+  const field=region.field;
+  if(field===null)fail("no-field");
+  if(event.fieldId!==field.id)fail("identity-mismatch");
+  const coverage=copyCoverage(event.coveredCellIds,region.cells,toMm,field.profile.radiusMm);
+  const advanced=advanceAnchoredCoherenceFieldV1(region,{schemaVersion:1,expectedRevision:event.expectedRevision,
+    resultingRevision:event.resultingRevision,atMs:event.atMs},options);
+  let moved:CoherenceRegionV1;
+  if(advanced.field===null){
+    // The effect expired before the move; the verified body may still move.
+    moved=advanced;
+  }else{
+    const allowed=new Set(coverage.map(c=>c.id));
+    const cells=Object.freeze(advanced.cells.map(c=>allowed.has(c.id)?c:
+      Object.freeze({...c,activeUnits:c.activeUnits+c.bufferedUnits,bufferedUnits:0})));
+    // A move at the same clock still advances the aggregate revision exactly once.
+    moved=Object.freeze({...advanced,revision:event.resultingRevision,cells,
+      field:Object.freeze({...advanced.field,anchorMm:toMm,coverage})});
+  }
+  checkAbort(options.signal);
+  return restoreMobileCoherenceRegionV1({...current,region:moved,bodyRevision:event.resultingBodyRevision,bodyPositionMm:toMm});
+}
+/** Clock-only advance keeps the current self position and releases on expiry. */
+export function advanceMobileCoherenceFieldV1(input:MobileCoherenceRegionV1,event:CoherenceClockRequestV1,options:{readonly signal?:AbortSignal}={}):MobileCoherenceRegionV1{
+  checkAbort(options.signal);
+  const current=restoreMobileCoherenceRegionV1(input);
+  const region=advanceAnchoredCoherenceFieldV1(current.region,event,options);
+  return Object.freeze({...current,region});
+}
+/** Cancel at the host clock, release exactly this aura's threads and local
+ * conserved buffers; no cast refund or body modification. */
+export function cancelMobileCoherenceFieldV1(input:MobileCoherenceRegionV1,event:CoherenceCancellationV1,options:{readonly signal?:AbortSignal}={}):MobileCoherenceRegionV1{
+  checkAbort(options.signal);
+  const current=restoreMobileCoherenceRegionV1(input);
+  const region=cancelAnchoredCoherenceFieldV1(current.region,event,options);
+  return Object.freeze({...current,region});
 }

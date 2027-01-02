@@ -402,6 +402,24 @@ after copying that demo script alongside the generated native-batches.json.
 The fixture declaration, radius, rates and values are synthetic only,
 never registration or game-balance proposals.
 
+### Mobile self-attached coherence aura
+
+The additive mobile region wraps the same validated environmental ledger with
+the authoritative host body revision and millimetre position. The canonical
+self-attached Mantle reserves two sustained threads; numeric radius, finite
+rate/capacity, duration and compact cast cost remain explicit trusted host
+inputs, never class-derived defaults. The host supplies a genuine committed
+self-targeted cast and verified loaded-world body move. A move settles the
+previous coverage through the current host clock, restores each departing
+cell's own buffered intensity, preserves overlap and begins new coverage only
+at the new position; no retroactive reduction, relocation or destruction of
+chaos. Same-clock moves still advance the aggregate revision once. Expiry or
+cancel returns local buffers and only this aura's threads, with no cast refund.
+Missing/blocked paths, stale body or region, and fixed/non-self fields reject.
+Persist the body transition, actor cost, region and operation receipt together
+using the host's authoritative CAS; this port neither moves a body nor supplies
+a collision or canonical spell registration. See ADR-0010.
+
 ### Finite world effect preparations
 
 Use `prepareWorldEffectV1(snapshot, request)` for a bounded Vitality
@@ -432,6 +450,22 @@ refunding consumed stock. A current learned spell remains distinct from a
 saved draft. No canonical spell, price, balance or game grant is introduced.
 
 See [ADR-0011](docs/adrs/adr-0011-finite-world-effects.md).
+
+### Finite sustained Vitality regeneration
+
+The interpretation matrix's Vitality + Sustain regeneration is distinct from
+instantaneous restoration: one genuine learned cast admits a finite current
+window and host-approved thread reservation; no healing occurs until actual
+simulation time passes. Integer source stock transfers only to missing living
+health at the host-approved rate, preserving total source plus transferred
+units. Full health spends nothing, with the thread held until expiry; actual
+later health changes can be treated only in subsequent elapsed time. Host must
+advance to the injury timestamp and provide independently verified current
+external health receipt (no package damage/health authority or resurrection).
+Depletion/death/cancel/expiry release exactly this effect's threads and no
+committed cast refund. No default canonical rate, price, ID or entitlement is
+introduced. Persist the actual actor, target, source and durable operation
+receipt together under host CAS.
 
 ### Finite material and water world settlements
 
@@ -492,18 +526,19 @@ fails. Use restore helpers to validate serialized snapshots, never treat
 saved client shape as authority. No authored ID/rate or live grant is
 introduced. See [ADR-0013](docs/adrs/adr-0013-spatial-burn-zone-effects.md).
 
-### Finite sustained Vitality regeneration
+### Cognitive wakefulness preparation
 
-The interpretation matrix's Vitality + Sustain regeneration is distinct from
-instantaneous restoration: one genuine learned cast admits a finite current
-window and host-approved thread reservation; no healing occurs until actual
-simulation time passes. Integer source stock transfers only to missing living
-health at the host-approved rate, preserving total source plus transferred
-units. Full health spends nothing, with the thread held until expiry; actual
-later health changes can be treated only in subsequent elapsed time. Host must
-advance to the injury timestamp and provide independently verified current
-external health receipt (no package damage/health authority or resurrection).
-Depletion/death/cancel/expiry release exactly this effect's threads and no
-committed cast refund. No default canonical rate, price, ID or entitlement is
-introduced. Persist the actual actor, target, source and durable operation
-receipt together under host CAS.
+The authoritative interpretation matrix allows a Cognitive wakefulness state;
+this additive provisional host effect is not a registered compact spell or
+pricing rule. A current learned, committed, eligible cast may temporarily make
+a naturally sleeping but wake-capable actor awake, only for self or a separately
+consent-authorized target (prior permission for a sleeping target). The genuine
+host target-state revision and existing aggregate/actor receipt fences apply.
+Natural rest remains independently host-owned: actual natural waking persists
+after the effect expires; loss of wake capability removes the overlay. Cancel
+and expiry do not refund the settled cast. No sleep deprivation rate, world
+mind control, new observation truth, knowledge grant or actor permission is
+inferred. Ordinary host native visibility and knowledge rights remain required
+for current observations; a pure helper rejects stale observer/body/world/time.
+Persist the actor debit, cognitive state and operation receipt atomically via
+the host's existing CAS. See ADR-0014.

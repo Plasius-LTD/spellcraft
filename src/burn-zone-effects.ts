@@ -1,6 +1,6 @@
 import {advanceSpellMaterial,resolveSpellImpact,type SpellMaterialProfile,type SpellMaterialState} from "./material.js";
 import type {SpellcraftCommitted} from "./execution.js";
-import {check,data,id,integer,checkIds,checkInts,checkFlags,checkCaster,fence,validateWorldEffectCastAuthority,type WorldEffectBaseV1,type WorldEffectCastAuthorityV1,type ProfileBase,type WorldEffectAdvanceV1,type WorldEffectCancelV1} from "./world-effects.js";
+import {check,data,id,integer,checkIds,checkInts,checkFlags,checkCaster,fence,worldEffectDurationMs,validateWorldEffectCastAuthority,type WorldEffectBaseV1,type WorldEffectCastAuthorityV1,type ProfileBase,type WorldEffectAdvanceV1,type WorldEffectCancelV1} from "./world-effects.js";
 import {metaKeys,tickKeys,activationKeys,checkMeta,checkActivationFence,position,squared,difference,dense,cancellationFence,type PositionMmV1} from "./spatial-field-common.js";
 const maxTargets=4096,maxRadius=1_000_000,maxDurationMs=3_600_000;
 export interface BurnZoneProfileV1 extends ProfileBase {
@@ -78,7 +78,7 @@ export function restoreBurnZoneWorldSnapshotV1(s:BurnZoneWorldSnapshotV1):BurnZo
  check(id(f.fieldId));check(integer(f.radiusMm,1,maxRadius));check(integer(f.threadCost,1,s.threadCapacity));check(f.threadCost<=s.threadsOccupied,"no-capacity");
  checkInts([f.startedAtMs,f.expiresAtMs]);check(f.startedAtMs<=s.atMs);check(f.expiresAtMs>s.atMs);check(integer(f.expiresAtMs-f.startedAtMs,1,maxDurationMs));
  const members=checkedMembers(f.members,new Set(materials.map(m=>m.targetId)));
- const cast=castReceipt(f.cast,s);check(f.expiresAtMs-f.startedAtMs===cast.effect.seconds*1000);
+ const cast=castReceipt(f.cast,s);check(f.expiresAtMs-f.startedAtMs===worldEffectDurationMs(cast.effect.seconds));
  const field=Object.freeze({...f,anchorMm:position(f.anchorMm),members,cast});
  return Object.freeze({...s,materialProfile:profile,materials,field});
 }
@@ -120,7 +120,7 @@ export function prepareBurnZoneV1(snapshot:BurnZoneWorldSnapshotV1,request:BurnZ
  validateWorldEffectCastAuthority(s,request,p,true);
  check(p.effectId===s.materialProfile.heatId,"identity-mismatch");check(s.field===null,"already-active");
  check(s.threadCapacity===request.cast.caster.concurrency,"identity-mismatch");check(s.threadsOccupied+p.threadCost<=s.threadCapacity,"no-capacity");
- const duration=request.cast.effect.seconds*1000;check(integer(duration,1,maxDurationMs));check(integer(s.atMs+duration));
+ const duration=worldEffectDurationMs(request.cast.effect.seconds);check(integer(s.atMs+duration));
  const shared={revision:request.resultingRevision,lastSequence:request.sequence,lastCastRevision:request.cast.caster.revision,lastDecisionId:request.decisionId};
  const active={...s,...shared,threadsOccupied:s.threadsOccupied+p.threadCost};
  const cast=castReceipt(request.cast,active);

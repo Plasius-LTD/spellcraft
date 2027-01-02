@@ -16,8 +16,8 @@ const material=(targetId:string)=>({targetId,atMs:0,sequence:0,health:9000,fuelM
 const zone:BurnZoneWorldSnapshotV1={...meta,kind:"burn-zone",threadCapacity:2,threadsOccupied:1,materialProfile:{heatId:"heat",quenchId:"quench",damagePerMs:1},materials:[material("oak"),material("reed")],field:null};
 const oak:BurnZoneContactV1={targetId:"oak",positionMm:[0,0,0],visible:true,eligible:true};
 const reed:BurnZoneContactV1={targetId:"reed",positionMm:[3000,0,3000],visible:true,eligible:true};
-function receipt(s:SpatialWorldEffectV1|BurnZoneWorldSnapshotV1,p:{spellId:string;effectId:string},targetKind:"entity"|"point"){
- const declaration:SpellcraftDeclaration={...common,spellId:p.spellId,effectId:p.effectId,targetKind},engine=createSpellcraftEngine([declaration]);
+function receipt(s:SpatialWorldEffectV1|BurnZoneWorldSnapshotV1,p:{spellId:string;effectId:string},targetKind:"entity"|"point",duration?:number){
+ const declaration:SpellcraftDeclaration={...common,spellId:p.spellId,effectId:p.effectId,targetKind,duration:duration===undefined?common.duration:{base:duration,concurrency:0,maximum:60}},engine=createSpellcraftEngine([declaration]);
  const before:SpellcraftCaster={actorId:s.actorId,revision:s.lastCastRevision,focusEpoch:1,reserve:100,chaos:0,mastery:0,memory:1,power:1,concurrency:2,knownSpellIds:[p.spellId]};
  const decisionId="decision-"+s.lastSequence,proposal=engine.evaluate({type:"spellcraftCast",version:"1.0.0",decisionId,...admission,spellId:p.spellId,targetId:s.targetId,caster:before,expectedRevision:before.revision,expectedFocusEpoch:before.focusEpoch,targets:[{targetId:s.targetId,kind:targetKind,distance:2,visible:true}]});
  const cast=engine.commit(proposal,before,admission);if(cast.status!=="committed")throw Error(cast.reason);
@@ -127,6 +127,15 @@ describe("strict native plan and timed state rejection",()=>{
   const remaining=Array.from({length:4999},(_,i)=>i+1).find(i=>Math.floor(i/1000*1000)!==i);expect(remaining).toBeDefined();
   const later=advanceBurnZoneV1(started,regionTick(started,5000-remaining!,[oak,reed]));
   expect(later.materials[1]!.burnMs).toBe(remaining);
+ });
+ it("uses exact round-trip authored duration in silence and anchored burn",()=>{
+  const exactSilence=prepareSpatialWorldEffectV1(emptySilence,{...receipt(emptySilence,quiet,"entity",1.001),profile:quiet,plan:null}) as SilenceWorldEffectV1;
+  expect(exactSilence.activeUntilMs).toBe(1001);
+  reject(()=>prepareSpatialWorldEffectV1(emptySilence,{...receipt(emptySilence,quiet,"entity",.0005),profile:quiet,plan:null}),"invalid-input");
+  const exactZone=prepareBurnZoneV1(zone,{...start(),...receipt(zone,profile,"point",1.001)});
+  expect(exactZone.field?.expiresAtMs).toBe(1001);expect(exactZone.materials[0]!.burnMs).toBe(1001);
+  expect(restoreBurnZoneWorldSnapshotV1(JSON.parse(JSON.stringify(exactZone)) as BurnZoneWorldSnapshotV1)).toEqual(exactZone);
+  reject(()=>prepareBurnZoneV1(zone,{...start(),...receipt(zone,profile,"point",.0005)}),"invalid-input");
  });
  it("validates current burn snapshot, field receipt, target list, profile and thread limits",()=>{
   const r=start(),first=prepareBurnZoneV1(zone,r),f=first.field!;

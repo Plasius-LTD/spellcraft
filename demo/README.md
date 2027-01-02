@@ -46,3 +46,17 @@ With local esbuild, Playwright and physical Chrome WebGPU, additionally run
 then `node material-fluid-gpu-proof.mjs`. Set PLAYWRIGHT_MODULE to a local
 Playwright module if necessary. The browser fetches only the local fixture,
 with real adapter and published GPU transport vs CPU equality.
+
+## Independent spatial and dynamic burn-zone consumer
+
+Copy `spatial-zone-native-consumer.mjs` into the same disposable native
+consumer with admitted PVOX manifest/assets, actual packed candidate and the
+previously listed released packages including `@plasius/game-audio-spatial`.
+Run `node spatial-zone-native-consumer.mjs`; it tests both actual ESM and
+CJS entries. The repulsion plan comes from published swept collision and
+native body geometry, silence uses the actual game-audio-spatial direct path
+and actual voxel obstacles, and entrant/exit native PVOX contact feeds the
+actual Spellcraft material engine. Three independent Game Runtime lost ACK
+saves per module entry reopen exact actor/body/field state. Use the inherited
+material/fluid consumer and physical GPU probe independently to confirm
+that the current stacked package does not change finite flow contracts.

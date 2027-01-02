@@ -1,6 +1,6 @@
-import {check,data,id,integer,checkIds,checkInts,checkFlags,fence,validateWorldEffectCastAuthority,type WorldEffectBaseV1,type WorldEffectCastAuthorityV1,type ProfileBase,type WorldEffectAdvanceV1,type WorldEffectCancelV1} from "./world-effects.js";
+import {check,data,id,integer,checkIds,checkInts,checkFlags,fence,worldEffectDurationMs,validateWorldEffectCastAuthority,type WorldEffectBaseV1,type WorldEffectCastAuthorityV1,type ProfileBase,type WorldEffectAdvanceV1,type WorldEffectCancelV1} from "./world-effects.js";
 import {metaKeys,tickKeys,activationKeys,checkMeta,checkActivationFence,position,squared,difference,samePosition,exactKind,cancellationFence,type PositionMmV1} from "./spatial-field-common.js";
-const maxDistanceMm=1_000_000,maxDurationMs=3_600_000;
+const maxDistanceMm=1_000_000;
 export interface RepulsionWorldEffectV1 extends WorldEffectBaseV1 {
  readonly kind:"repulsion";
  readonly bodyRevision:number;
@@ -97,7 +97,7 @@ export function prepareSpatialWorldEffectV1(snapshot:SpatialWorldEffectV1,reques
   const p=request.profile;check(p.kind==="repulsion");return Object.freeze({...s,...shared,...move(s,request.plan,p.maxDisplacementMm)});
  }
  check(request.plan===null);check(s.activeUntilMs===0,"already-active");const p=request.profile;check(p.kind==="silence");
- const ms=request.cast.effect.seconds*1000;check(integer(ms,1,maxDurationMs));check(integer(s.atMs+ms));
+ const ms=worldEffectDurationMs(request.cast.effect.seconds);check(integer(s.atMs+ms));
  return Object.freeze({...s,...shared,activeUntilMs:s.atMs+ms,envelope:envelope(p.envelope)});
 }
 export function advanceSpatialSilenceV1(snapshot:SilenceWorldEffectV1,request:WorldEffectAdvanceV1):SilenceWorldEffectV1{

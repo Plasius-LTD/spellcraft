@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Prepare finite anchored coherence fields with exact local active/buffered conservation, fixed reviewed coverage and thread lifetime (#71).
 
 - **Changed**
   - (placeholder)

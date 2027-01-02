@@ -14,3 +14,5 @@
 - [ADR-0010: Anchored coherence field](./adr-0010-anchored-coherence-field.md)
 
 - [ADR-0011: Finite world effect preparations](./adr-0011-finite-world-effects.md)
+
+- [ADR-0012: Finite material and fluid settlements](./adr-0012-finite-material-fluid-effects.md)

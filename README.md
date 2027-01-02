@@ -402,6 +402,24 @@ after copying that demo script alongside the generated native-batches.json.
 The fixture declaration, radius, rates and values are synthetic only,
 never registration or game-balance proposals.
 
+### Mobile self-attached coherence aura
+
+The additive mobile region wraps the same validated environmental ledger with
+the authoritative host body revision and millimetre position. The canonical
+self-attached Mantle reserves two sustained threads; numeric radius, finite
+rate/capacity, duration and compact cast cost remain explicit trusted host
+inputs, never class-derived defaults. The host supplies a genuine committed
+self-targeted cast and verified loaded-world body move. A move settles the
+previous coverage through the current host clock, restores each departing
+cell's own buffered intensity, preserves overlap and begins new coverage only
+at the new position; no retroactive reduction, relocation or destruction of
+chaos. Same-clock moves still advance the aggregate revision once. Expiry or
+cancel returns local buffers and only this aura's threads, with no cast refund.
+Missing/blocked paths, stale body or region, and fixed/non-self fields reject.
+Persist the body transition, actor cost, region and operation receipt together
+using the host's authoritative CAS; this port neither moves a body nor supplies
+a collision or canonical spell registration. See ADR-0010.
+
 ### Finite world effect preparations
 
 Use `prepareWorldEffectV1(snapshot, request)` for a bounded Vitality
@@ -433,20 +451,28 @@ saved draft. No canonical spell, price, balance or game grant is introduced.
 
 See [ADR-0011](docs/adrs/adr-0011-finite-world-effects.md).
 
-### Mobile self-attached coherence aura
+### Finite material and water world settlements
 
-The additive mobile region wraps the same validated environmental ledger with
-the authoritative host body revision and millimetre position. The canonical
-self-attached Mantle reserves two sustained threads; numeric radius, finite
-rate/capacity, duration and compact cast cost remain explicit trusted host
-inputs, never class-derived defaults. The host supplies a genuine committed
-self-targeted cast and verified loaded-world body move. A move settles the
-previous coverage through the current host clock, restores each departing
-cell's own buffered intensity, preserves overlap and begins new coverage only
-at the new position; no retroactive reduction, relocation or destruction of
-chaos. Same-clock moves still advance the aggregate revision once. Expiry or
-cancel returns local buffers and only this aura's threads, with no cast refund.
-Missing/blocked paths, stale body or region, and fixed/non-self fields reject.
-Persist the body transition, actor cost, region and operation receipt together
-using the host's authoritative CAS; this port neither moves a body nor supplies
-a collision or canonical spell registration. See ADR-0010.
+`prepareMaterialFluidWorldEffectV1(snapshot, request)` checks a host-prepared,
+revisioned material placement/salvage or bounded water draw/release projection.
+The host first uses the actual authorized inventory, collision/placement and
+fluid ports; the package checks the resulting full aggregate projection and
+current learned committed cast. It does not implement a stock exchange,
+generate solids, solve flow or create/destroy water. The stable target is the
+host's versioned grid/region identity, with independently reviewed selected
+cell indices on the trusted receipt. Grid identity binds dimensions, ordering,
+capacity and material kind; never use a renderer shell or visual water sample
+as authoritative collision/volume.
+
+A dry placement consumes exactly the selected new owned material units and
+cannot overlap bodies or existing/wet solids. Salvage restores exactly the
+selected whole owned placement and its units; no free terrain extraction,
+partial orphan or arbitrary ownership claim. Water draw/release transfers only
+one eligible open native cell's finite integer volume and a finite vessel,
+leaving material and all other cells unchanged. The host's actual fluid
+transport and subsequent interaction determine resulting world behavior.
+Inventory, placement, boundary, fluid and vessel revisions are checked
+independently; actual component CAS and authentic receipt/decision journal
+remain the host's responsibility. `restoreMaterialFluidWorldSnapshotV1`
+validates and copies persisted projections for revalidation. No authored spell,
+cost or live grant is introduced. See [ADR-0012](docs/adrs/adr-0012-finite-material-fluid-effects.md).

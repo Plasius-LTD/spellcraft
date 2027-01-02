@@ -6,10 +6,12 @@ All notable changes to this project will be documented in this file.
 
 - **Added**
   - Prepare finite anchored coherence fields with exact local active/buffered conservation, fixed reviewed coverage and thread lifetime (#71).
+  - Prepare self-attached mobile coherence with verified current body movement, moving finite coverage, conserved local buffer and exact expiry/cancel; normalize exact integer millisecond duration.
   - Prepare finite Vitality restoration, timed Spatial anchoring and finite EM illumination with current learned cast and aggregate world revision fences.
+  - Prepare checked finite material placement/salvage and water-vessel transfer from authoritative inventory, occupied voxel and fluid receipts.
 
 - **Changed**
-  - Prepare self-attached mobile coherence with verified current body movement, moving finite coverage, conserved local buffer and exact expiry/cancel; normalize exact integer millisecond duration.
+  - (placeholder)
 
 - **Fixed**
   - (placeholder)

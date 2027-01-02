@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file.
   - Prepare finite Vitality restoration, timed Spatial anchoring and finite EM illumination with current learned cast and aggregate world revision fences.
 
 - **Changed**
-  - (placeholder)
+  - Prepare self-attached mobile coherence with verified current body movement, moving finite coverage, conserved local buffer and exact expiry/cancel; normalize exact integer millisecond duration.
 
 - **Fixed**
   - (placeholder)

@@ -69,3 +69,23 @@ observes altered intensity values on existing physical floor cells with
 unchanged collision geometry and identical restored pixels. No force,
 fatigue, targeting or wall-crossing mechanic invented. All source proof
 is local and does not change live flags or a player registry.
+
+### Mobile Mantle extension
+
+The canonical self-attached Mobile Coherence Aura (declaration format §8.5)
+uses exactly two sustained threads. An additive typed mobile wrapper binds the
+existing validated field/region to a current host body revision and position.
+Only an actual self-targeted committed cast enters the wrapper. Host-supplied
+verified loaded-world movement evidence binds its previous/new body revisions
+and endpoints to the same aggregate clock/region. No teleport, collision
+solver, movement execution or class-rate mapping is added.
+
+A movement settles old coverage to its timestamp, restores the exact local
+buffer of departing cells, retains overlap, and does not retroactively buffer
+new cells. Unknown, empty/out-of-range coverage and blocked/missing or stale
+body evidence fail closed. The host must migrate/cancel when it cannot supply
+complete current coverage. Expiry/cancel use the existing shared conservation
+and thread release, including movement exactly at expiry. Host-owned durable
+CAS must store the body, actor debit, aggregate and operation receipt together.
+Round-trip exact decimal millisecond conversion normalizes floating
+multiplication error such as 1.001 seconds; genuine sub-ms values reject.

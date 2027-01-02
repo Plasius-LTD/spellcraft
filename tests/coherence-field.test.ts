@@ -98,6 +98,13 @@ describe("strict field preparation and rollback",()=>{
   ])reject(()=>run(bad),"invalid-input");
   const accessor=[...a.cells];Object.defineProperty(accessor,"0",{get:()=>a.cells[0],enumerable:true});
   reject(()=>run({...a,cells:accessor}),"invalid-input");
+  const hiddenCell={...a.cells[0]!};Object.defineProperty(hiddenCell,"activeUnits",{value:100,enumerable:false});
+  reject(()=>run({...a,cells:[hiddenCell,...a.cells.slice(1)]}),"invalid-input");
+  const hiddenProfile={...r.profile};Object.defineProperty(hiddenProfile,"radiusMm",{value:r.profile.radiusMm,enumerable:false});
+  reject(()=>run(a,{...r,profile:hiddenProfile}),"invalid-input");
+  const hiddenArray=[...a.cells];Object.defineProperty(hiddenArray,"0",{value:a.cells[0],enumerable:false});
+  reject(()=>run({...a,cells:hiddenArray}),"invalid-input");
+  expect(quantities(a)).toEqual([[100,0],[400,0],[500,0]]);
   const noisy=[...a.cells];Object.assign(noisy,{extra:1});reject(()=>run({...a,cells:noisy}),"invalid-input");
   reject(()=>run({...a,cells:Array.from({length:4097},()=>a.cells[0])}),"limit-exceeded");
   for(const bad of [null,{...r,unknown:0},{...r,resultingRevision:4},{...r,schemaVersion:0},{...r,fieldId:"bad id"},

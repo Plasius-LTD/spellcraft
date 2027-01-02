@@ -92,7 +92,7 @@ function data(value:unknown,keys:readonly string[]):boolean{
     ![Object.prototype,null].includes(Object.getPrototypeOf(value)))return false;
   return Reflect.ownKeys(value).length===keys.length&&keys.every(key=>{
     const descriptor=Object.getOwnPropertyDescriptor(value,key);
-    return descriptor!==undefined&&Object.hasOwn(descriptor,"value");
+    return descriptor!==undefined&&descriptor.enumerable&&Object.hasOwn(descriptor,"value");
   });
 }
 function dense(value:unknown,maximum:number):value is readonly unknown[]{
@@ -101,7 +101,7 @@ function dense(value:unknown,maximum:number):value is readonly unknown[]{
   if(Reflect.ownKeys(value).length!==value.length+1)return false;
   for(let i=0;i<value.length;i++){
     const descriptor=Object.getOwnPropertyDescriptor(value,i);
-    if(!descriptor||!Object.hasOwn(descriptor,"value"))return false;
+    if(!descriptor||!descriptor.enumerable||!Object.hasOwn(descriptor,"value"))return false;
   }
   return true;
 }

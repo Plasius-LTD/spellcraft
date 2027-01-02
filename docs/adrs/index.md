@@ -18,3 +18,5 @@
 - [ADR-0012: Finite material and fluid settlements](./adr-0012-finite-material-fluid-effects.md)
 
 - [ADR-0013: Spatial and dynamic burn-zone effects](./adr-0013-spatial-burn-zone-effects.md)
+
+- [ADR-0014: Temporary restorative Cognitive wakefulness](./adr-0014-cognitive-wakefulness.md)

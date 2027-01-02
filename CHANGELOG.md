@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
   - Prepare finite Vitality restoration, timed Spatial anchoring and finite EM illumination with current learned cast and aggregate world revision fences.
   - Prepare checked finite material placement/salvage and water-vessel transfer from authoritative inventory, occupied voxel and fluid receipts.
   - Prepare bounded native spatial repulsion, finite emitter-local silence and dynamic anchored burn-zone entries/exits using existing material settlement.
+  - Prepare temporary restorative Cognitive wakefulness with prior consent, independent natural rest and ordinary native observation admission.
 
 - **Changed**
   - (placeholder)

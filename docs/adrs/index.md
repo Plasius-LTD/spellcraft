@@ -16,3 +16,5 @@
 - [ADR-0011: Finite world effect preparations](./adr-0011-finite-world-effects.md)
 
 - [ADR-0012: Finite material and fluid settlements](./adr-0012-finite-material-fluid-effects.md)
+
+- [ADR-0013: Spatial and dynamic burn-zone effects](./adr-0013-spatial-burn-zone-effects.md)

@@ -473,3 +473,8 @@ export { prepareWorldEffectV1, advanceWorldEffectV1, cancelWorldEffectV1, WorldE
 export type { WorldEffectSnapshotV1, VitalityWorldEffectV1, AnchorWorldEffectV1, IlluminationWorldEffectV1, WorldEffectProfileV1, WorldEffectContactV1, WorldEffectActivationV1, WorldEffectAdvanceV1, WorldEffectCancelV1, WorldEffectErrorCode } from "./world-effects.js";
 export { prepareMaterialFluidWorldEffectV1, restoreMaterialFluidWorldSnapshotV1 } from "./material-fluid-effects.js";
 export type { MaterialFluidCellV1, MaterialFluidProjectionV1, MaterialFluidWorldSnapshotV1, MaterialFluidEffectProfileV1, MaterialFluidPreparedReceiptV1, MaterialFluidActivationV1 } from "./material-fluid-effects.js";
+export { prepareSpatialWorldEffectV1, restoreSpatialWorldEffectV1, advanceSpatialSilenceV1, cancelSpatialSilenceV1 } from "./spatial-world-effects.js";
+export type { RepulsionWorldEffectV1, SilenceEnvelopeV1, SilenceWorldEffectV1, SpatialWorldEffectV1, SpatialWorldEffectProfileV1, SpatialMovePlanV1, SpatialWorldEffectActivationV1 } from "./spatial-world-effects.js";
+export { prepareBurnZoneV1, restoreBurnZoneWorldSnapshotV1, advanceBurnZoneV1, cancelBurnZoneV1 } from "./burn-zone-effects.js";
+export type { BurnZoneProfileV1, BurnZoneContactV1, ActiveBurnZoneV1, BurnZoneWorldSnapshotV1, BurnZoneActivationV1, BurnZoneAdvanceV1, BurnZoneCancelV1 } from "./burn-zone-effects.js";
+export type { PositionMmV1 } from "./spatial-field-common.js";

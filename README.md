@@ -215,6 +215,36 @@ Initialise each target with targetId, atMs, sequence 0, health, fuelMs and burnM
 
 Only call this API with trusted host data. The host must enforce the existing capabilities, order events, and atomically store the settlement, target state and retry receipt. Return the previous receipt on duplicate requests. A new sequence for the same command would defeat replay protection. On reconnect advance from the last stored clock without replaying ignition audio. See [design and scope](docs/design/material-response.md).
 
+### Learned spellbook receipt preparation
+
+Use `createSpellbook(maxEntries?)` for a bounded, detached private spellbook
+snapshot and grant/revoke candidate preparation. This does not depend on
+the optional companion rollout. The world/academy must independently issue
+and authenticate a versioned `spellbookAuthorityReceipt` with immutable
+evidence reference, actor, spell definition revision, and expected actor and
+book revisions. Retrieve that trusted receipt separately from any proposed
+request. Then call `prepare(committedBook, requestedReceipt, authenticatedReceipt, current)`.
+The current host context supplies Evolution II-or-later eligibility,
+prerequisites, canonical capability and declaration revision for new learning.
+
+A prepared next snapshot is **not a grant or commit**. The host must validate
+current authority and atomically compare and store the actor/book revision and
+receipt. Identical committed receipt redelivery reconciles without awarding
+again. Conflicting receipts, old actor or declaration revisions and duplicate
+spell identities are rejected. An independently authenticated revocation
+retains the grant and its withdrawal evidence; it can remove eligibility even
+after the actor loses the prerequisites for new learning. No implicit
+definition upgrade or regrant is performed.
+
+Supply the actual committed snapshot and current authenticated declaration revision
+registry to `knownSpellIds(book, definitions)` for the existing execution engine;
+revoked, missing and outdated definition IDs are excluded. A saved draft or preview is
+not a receipt. Preserve complete historical evidence (capacity exhaustion
+fails closed), and never treat parsing or candidate preparation as authority.
+Alias confirmation/collision and native storage integration remain host work.
+
+See [ADR-0009](docs/adrs/adr-0009-evidence-bound-spellbook.md).
+
 ### Academy spell draft editor (no casting)
 
 Use `createSpellDraftEditor(editionRevision, templates, limits?)` with the

@@ -12,8 +12,8 @@ const meta={schemaVersion:1,actorId:"actor",targetId:"target",revision:0,lastSeq
 const living:WorldEffectSnapshotV1={...meta,kind:"vitality",sourceUnits:260,health:650,maximumHealth:1000,alive:true};
 const anchored:WorldEffectSnapshotV1={...meta,kind:"anchor",activeUntilMs:0};
 const lamp:WorldEffectSnapshotV1={...meta,kind:"illumination",sourceUnits:1000,emittedUnits:0,activeUntilMs:0};
-function expected(profile:WorldEffectProfileV1,world:WorldEffectSnapshotV1,overrides:Partial<SpellcraftCaster>={}):WorldEffectActivationV1{
- const declaration:SpellcraftDeclaration={...base,spellId:profile.spellId,effectId:profile.effectId},engine=createSpellcraftEngine([declaration]);
+function expected(profile:WorldEffectProfileV1,world:WorldEffectSnapshotV1,overrides:Partial<SpellcraftCaster>={},duration?:number):WorldEffectActivationV1{
+ const declaration:SpellcraftDeclaration={...base,spellId:profile.spellId,effectId:profile.effectId,duration:duration===undefined?base.duration:{base:duration,concurrency:0,maximum:60}},engine=createSpellcraftEngine([declaration]);
  const before:SpellcraftCaster={actorId:world.actorId,revision:world.lastSequence,focusEpoch:1,reserve:100,chaos:0,mastery:0,memory:1,power:1,concurrency:2,knownSpellIds:[profile.spellId],...overrides};
  const ticket=engine.evaluate({type:"spellcraftCast",version:"1.0.0",decisionId:"fixture-decision-"+world.lastSequence,...admission,spellId:profile.spellId,targetId:world.targetId,caster:before,expectedRevision:before.revision,expectedFocusEpoch:before.focusEpoch,targets:[{targetId:world.targetId,kind:"entity",distance:2,visible:true}]});
  const cast=engine.commit(ticket,before,admission);if(cast.status!=="committed")throw Error(cast.reason);
@@ -45,6 +45,15 @@ describe("finite physical world effect preparations",()=>{
   reject(()=>cancelWorldEffectV1(mid,{...tick(mid,1000),actorId:"other",targetId:"target",authorized:true}),"identity-mismatch");
   reject(()=>cancelWorldEffectV1(mid,{...tick(mid,1000),actorId:"actor",targetId:"target",authorized:false}),"not-authorized");
   reject(()=>cancelWorldEffectV1(cancel,{...tick(cancel,1000),actorId:"actor",targetId:"target",authorized:true}),"no-active-effect");
+ });
+ it("normalizes only representational seconds-to-millisecond conversion, never genuine sub-ms",()=>{
+  for(const [snapshot,profile] of [[anchored,profiles[1]!],[lamp,profiles[2]!]] as const){
+   const r=expected(profile,snapshot,{},1.001);
+   expect(r.cast.effect.seconds).toBe(1.001);expect(r.cast.effect.seconds*1000).toBe(1000.9999999999999);
+   expect(prepareWorldEffectV1(snapshot,r)).toMatchObject({activeUntilMs:1101});
+   reject(()=>prepareWorldEffectV1(snapshot,expected(profile,snapshot,{},.0005)),"invalid-input");
+   reject(()=>prepareWorldEffectV1(snapshot,expected(profile,snapshot,{},1.0010000000000001)),"invalid-input");
+  }
  });
  it("moves finite energy to emitted ledger, then expires/cancels without restoring spent stock",()=>{
   const first=prepareWorldEffectV1(lamp,expected(profiles[2]!,lamp));

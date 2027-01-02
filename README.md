@@ -334,6 +334,74 @@ This does not register a spell, update a live game, model a volumetric pool,
 or count distinct spell catalogue rows without host consequence and presentation
 evidence. See [ADR-0007](docs/adrs/adr-0007-bounded-water-phase.md).
 
+### Finite anchored coherence settlement
+
+`prepareAnchoredCoherenceFieldV1`, `advanceAnchoredCoherenceFieldV1` and
+`cancelAnchoredCoherenceFieldV1` prepare detached region/thread/field
+snapshots from **already host-reviewed** committed effect data. They do not
+register spells, derive a field radius from cast reach, admit a client cast,
+or grant an ability. The host supplies a verified marked-point anchor,
+immutable region cells and explicitly reviewed coverage with a bounded
+integer radius, buffer rate, capacity and thread cost. Coordinates are
+integer millimetres; the approved membership must fit the supplied radius.
+No wall occlusion or force rule is inferred. The effect is fixed at its
+marked point; changing a covered cell's position or removing it fails
+closed. An active field cannot be overwritten or relocated.
+
+The finite candidate implementation uses a **reversible per-source buffer**:
+canonical sorted covered cells transfer exact integer active environmental
+intensity to bounded buffered intensity until the host-reviewed capacity
+saturates. The region's sum of active and buffered units is unchanged;
+outside cells and the caster's fatigue/chaos channels are not changed.
+Duration is based on the existing committed effect's finite seconds
+converted to simulation milliseconds, not wall time. One field per admitted
+region/actor is supported; the host arbitrates overlapping fields. The
+canonical anchored example reserves one reviewed thread; the generic helper
+checks the exact supplied cost against the existing actor thread capacity.
+Unstable overdraw is unsupported and rejects rather than inventing its
+field failure dynamics.
+
+```ts
+const prepared = prepareAnchoredCoherenceFieldV1(region, reviewedActivation, {signal});
+// Atomically persist prepared + existing cast.caster + operation receipt
+// at the host's expected region/caster revision. No debit is done here.
+const advanced = advanceAnchoredCoherenceFieldV1(prepared, reviewedTick);
+// At the already-advanced simulation clock, host can explicitly cancel:
+const cancelled = cancelAnchoredCoherenceFieldV1(advanced, reviewedCancellation);
+```
+
+An elapsed interval moves no more than the remaining capacity and authored
+units/ms. Splitting an interval without external world changes yields the
+same material/field quantity. Expiry or cancellation releases only the
+field's reserved threads and returns its exact buffered intensity to the
+source cells; no chaos disappears or cast reserve is refunded. This
+reversible buffering is a conservative candidate settlement policy, not a
+new canonical chaos redistribution formula. The host owns effects on
+reliability, fatigue and leyline circulation, actual member/geometry
+eligibility, and external chaos emissions. Step the field to the exact
+host clock before applying those changes; never remove a buffered source
+or move its geometry without first settling/cancelling.
+
+Each operation compares an expected revision; repeated unchanged-time
+advance does not advance it. The region retains monotonic sequence and
+committed caster revision watermarks after expiration. Prepare from the
+same base deterministically for recovery, and let the authoritative host
+persist caster/region/thread state and deduplicate durable operation IDs
+atomically. This library does not replace authority, save storage, effect
+registration or actual game transport. See
+[ADR-0010](docs/adrs/adr-0010-anchored-coherence-field.md).
+
+Independent native qualification: install the candidate archive in a clean
+folder with published `@plasius/gpu-world-generator@0.2.0`,
+`@plasius/gpu-physics@0.2.0`, `@plasius/gpu-model-renderer@0.9.0`,
+`@plasius/game-runtime@0.3.0`, and optionally `@plasius/gpu-renderer@0.3.1`.
+Copy and run `demo/anchored-coherence-native-consumer.mjs` with Node24+.
+The optional physical WebGPU diagnostic uses existing Playwright via
+`PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node anchored-coherence-physical-probe.mjs`
+after copying that demo script alongside the generated native-batches.json.
+The fixture declaration, radius, rates and values are synthetic only,
+never registration or game-balance proposals.
+
 ### Finite world effect preparations
 
 Use `prepareWorldEffectV1(snapshot, request)` for a bounded Vitality

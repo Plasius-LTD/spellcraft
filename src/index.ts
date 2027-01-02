@@ -468,6 +468,7 @@ export {createSpellComposer,type SpellStudy,type SpellForm} from "./composition.
 export { createSpellDraftEditor, type SpellDraftTemplate, type SpellDraftContext, type SpellDraftSelection, type SpellDraftDefinition, type SpellDraftPreview, type SpellDraftSave } from "./draft.js";
 export { createSpellbook, type SpellbookAuthorityReceipt, type SpellbookDefinitionRevision, type SpellbookEntry, type SpellbookSnapshot, type SpellbookContext, type SpellbookPreparation } from "./spellbook.js";
 
+export * from "./coherence-field.js";
 export { prepareWorldEffectV1, advanceWorldEffectV1, cancelWorldEffectV1, WorldEffectError } from "./world-effects.js";
 export type { WorldEffectSnapshotV1, VitalityWorldEffectV1, AnchorWorldEffectV1, IlluminationWorldEffectV1, WorldEffectProfileV1, WorldEffectContactV1, WorldEffectActivationV1, WorldEffectAdvanceV1, WorldEffectCancelV1, WorldEffectErrorCode } from "./world-effects.js";
 export { prepareMaterialFluidWorldEffectV1 } from "./material-fluid-effects.js";

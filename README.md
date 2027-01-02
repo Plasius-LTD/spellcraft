@@ -491,3 +491,20 @@ receipt in the host's real CAS; discard if any actual native or storage gate
 fails. Use restore helpers to validate serialized snapshots, never treat
 saved client shape as authority. No authored ID/rate or live grant is
 introduced. See [ADR-0013](docs/adrs/adr-0013-spatial-burn-zone-effects.md).
+
+### Cognitive wakefulness preparation
+
+The authoritative interpretation matrix allows a Cognitive wakefulness state;
+this additive provisional host effect is not a registered compact spell or
+pricing rule. A current learned, committed, eligible cast may temporarily make
+a naturally sleeping but wake-capable actor awake, only for self or a separately
+consent-authorized target (prior permission for a sleeping target). The genuine
+host target-state revision and existing aggregate/actor receipt fences apply.
+Natural rest remains independently host-owned: actual natural waking persists
+after the effect expires; loss of wake capability removes the overlay. Cancel
+and expiry do not refund the settled cast. No sleep deprivation rate, world
+mind control, new observation truth, knowledge grant or actor permission is
+inferred. Ordinary host native visibility and knowledge rights remain required
+for current observations; a pure helper rejects stale observer/body/world/time.
+Persist the actor debit, cognitive state and operation receipt atomically via
+the host's existing CAS. See ADR-0014.

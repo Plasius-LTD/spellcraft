@@ -11,3 +11,5 @@
 - [ADR 0008: Edition-bound authoring-only spell drafts](adr-0008-authoring-only-draft-editor.md)
 
 - [ADR 0009: Evidence-bound learned spellbook preparation](adr-0009-evidence-bound-spellbook.md)
+
+- [ADR-0011: Finite world effect preparations](./adr-0011-finite-world-effects.md)

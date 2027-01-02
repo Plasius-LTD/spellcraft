@@ -333,3 +333,34 @@ use it as a cross-target transaction guarantee. Do not infer a contact from pixe
 This does not register a spell, update a live game, model a volumetric pool,
 or count distinct spell catalogue rows without host consequence and presentation
 evidence. See [ADR-0007](docs/adrs/adr-0007-bounded-water-phase.md).
+
+### Finite world effect preparations
+
+Use `prepareWorldEffectV1(snapshot, request)` for a bounded Vitality
+restoration, timed Spatial anchor or finite illumination settlement. Profile
+IDs and amounts come from the trusted current authored declaration, not this
+package. The host supplies a genuine committed execution result, its current
+pre-cast actor, current capability and cancellation decision, an independently
+checked native contact/target eligibility and the aggregate world revision.
+
+The candidate is immutable and pure. The host must atomically compare and swap
+the actor, source stock, target/body/emitter, effect state and durable decision
+receipt. A failed preparation or failed host write does not commit the caster.
+Do not expose the preparation as a client-authority endpoint. The aggregate
+snapshot is scoped to one source actor and target; shared resources across
+targets require the host's actual source revision/transaction. The package does
+not authenticate client-shaped committed cast objects.
+
+Vitality transfers integer units from the finite source to a living target up
+to its declared missing health and profile limit; no resurrection, free
+healing, or implicit resource regeneration. The timed anchor is a current-body
+state; the native movement/collision host must enforce it, rather than inferring
+a force or a permanent world edit. Illumination deducts finite integer energy
+into a cumulative emitted ledger and declares a bounded active interval;
+the native visibility/light/occlusion host determines actual perception.
+`advanceWorldEffectV1` expires timed states on the absolute simulation clock.
+`cancelWorldEffectV1` releases an independently authorized active state without
+refunding consumed stock. A current learned spell remains distinct from a
+saved draft. No canonical spell, price, balance or game grant is introduced.
+
+See [ADR-0011](docs/adrs/adr-0011-finite-world-effects.md).

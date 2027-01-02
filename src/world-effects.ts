@@ -196,9 +196,16 @@ export function validateWorldEffectCastAuthority(s:WorldEffectBaseV1,r:WorldEffe
  check(after.reserve===before.reserve-cost,"unsupported-cast");
  check(r.contact.distance<=effect.range,"target-ineligible");
 }
+/** Internal exact decimal-millisecond duration conversion. Round-trip
+ * equality normalizes multiplication representation error (e.g. 1.001s),
+ * without admitting a representable sub-millisecond duration. */
+export function worldEffectDurationMs(seconds:number):number {
+ const ms=Math.round(seconds*1000);
+ check(integer(ms,1,maxDurationMs));check(ms/1000===seconds);return ms;
+}
 function until(s:WorldEffectSnapshotV1,r:WorldEffectActivationV1){
- const ms=r.cast.effect.seconds*1000;
- check(integer(ms,1,maxDurationMs));check(integer(s.atMs+ms));return s.atMs+ms;
+ const ms=worldEffectDurationMs(r.cast.effect.seconds);
+ check(integer(s.atMs+ms));return s.atMs+ms;
 }
 /** Prepare a pure, immutable candidate. Actor debit and world/resource commit
  * remain a single host CAS with durable decision receipt; do not write actor

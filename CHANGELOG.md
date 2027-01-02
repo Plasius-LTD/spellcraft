@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Add edition-bound academy spell draft description and explicit inert save-candidate validation without casting or granting abilities (#67).
 
 - **Changed**
   - (placeholder)

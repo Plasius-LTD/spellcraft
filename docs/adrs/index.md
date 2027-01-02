@@ -7,3 +7,5 @@
 - [ADR-0006 Learned composition](./adr-0006-composition.md)
 - [ADR-0007: Bounded wet-surface phase settlement](./adr-0007-bounded-water-phase.md)
 - [ADR Template](./adr-template.md)
+
+- [ADR 0008: Edition-bound authoring-only spell drafts](adr-0008-authoring-only-draft-editor.md)

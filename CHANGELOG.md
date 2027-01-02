@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.8.0] - 2027-01-02
+
+- **Added**
   - Prepare finite sustained Vitality regeneration with independently verified external health updates and exact thread/resource lifecycle.
 
 - **Changed**
@@ -356,3 +370,4 @@ All notable changes to this project will be documented in this file.
 [0.5.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.5.0
 [0.6.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.6.0
 [0.7.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.7.0
+[0.8.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.8.0

@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 - **Added**
   - Add createSpellComposer for ordered learned layers and one-use spell reviews.
+  - Resolve finite wet-surface cold/warm impacts with conservative liquid/ice conversion, absolute-clock recovery and host replay fencing (#2655, #2661).
 
 - **Changed**
   - (placeholder)

@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - Prepare finite anchored coherence fields with exact local active/buffered conservation, fixed reviewed coverage and thread lifetime (#71).
   - Add edition-bound academy spell draft description and explicit inert save-candidate validation without casting or granting abilities (#67).
 
 - **Changed**

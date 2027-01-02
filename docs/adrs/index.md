@@ -9,3 +9,5 @@
 - [ADR Template](./adr-template.md)
 
 - [ADR 0008: Edition-bound authoring-only spell drafts](adr-0008-authoring-only-draft-editor.md)
+
+- [ADR-0010: Anchored coherence field](./adr-0010-anchored-coherence-field.md)

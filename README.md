@@ -228,3 +228,52 @@ Persist the ordered IDs, never a review object. The host must atomically
 commit the returned caster and applicable world change against the expected
 revision, deduplicate the decision and revalidate restored data. Registration
 does not teach a spell, authorize arbitrary combinations or mutate a world.
+
+### Finite wet-surface cooling and recovery
+
+The same committed impact boundary supports cold/warm settlement of a finite,
+host-owned surface water quantity. This is a discrete water/ice phase witness,
+not a fluid or heat-transfer solver. A dry target is an inert control.
+`freezeUnitsPerMs` and `thawUnitsPerMs` are authored, positive integers (up to
+1,000,000); combined liquid and ice cannot exceed 1,000,000,000 integer units.
+Only the game chooses their physical scale, target inventory, rates and consequences.
+
+```ts
+import {
+  advanceSpellWaterPhase,
+  resolveSpellWaterImpact,
+  type SpellImpact,
+  type SpellWaterPhaseState,
+} from "@plasius/spellcraft";
+
+const profile = {
+  freezeId: "cold", thawId: "warm",
+  freezeUnitsPerMs: 3, thawUnitsPerMs: 2,
+};
+
+export function applyWaterContact(state: SpellWaterPhaseState, impact: SpellImpact) {
+  // impact must be created by the trusted host after current capability,
+  // learned declaration, resource and first-solid contact checks.
+  const current = advanceSpellWaterPhase(profile, state, impact.atMs);
+  return resolveSpellWaterImpact(profile, current, impact);
+}
+```
+
+Initialise a target-local state with stable targetId, sequence, atMs,
+liquidWaterUnits, iceWaterUnits and freezeMs. A fresh authorized cold hit on
+liquid starts a finite cooling interval, without refreshing an active one.
+During that interval liquid converts to ice at the authored rate; after expiry,
+or a distinct warm hit that ends cooling early, ice returns to liquid at the
+authored recovery rate. No water is created, removed or implicitly transferred.
+The returned phase quantities are authoritative state outputs: hosts may use
+them for collision/friction, navigation, environmental rendering and sounds,
+without allowing observers to change settlement. All effects are bounded,
+absolute-clock and integer; serialization/recovery, sequenced event replay and
+replicas produce the same result irrespective of rendering or time partitioning.
+Persist the profile version, host sequence, state and exactly-once cast receipt
+in the same host transaction; retries reuse that receipt, not a fresh event.
+A sequence is target-local: never reuse it for a new impact on that target or
+use it as a cross-target transaction guarantee. Do not infer a contact from pixels.
+This does not register a spell, update a live game, model a volumetric pool,
+or count distinct spell catalogue rows without host consequence and presentation
+evidence. See [ADR-0007](docs/adrs/adr-0007-bounded-water-phase.md).

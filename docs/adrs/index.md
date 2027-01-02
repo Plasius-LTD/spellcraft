@@ -5,4 +5,5 @@
 - [ADR-0004: Learned Spell Execution](./adr-0004-learned-spell-execution.md)
 - [ADR-0005: Configurable registry and learned-spell bounds](./adr-0005-configured-execution-bounds.md)
 - [ADR-0006 Learned composition](./adr-0006-composition.md)
+- [ADR-0007: Bounded wet-surface phase settlement](./adr-0007-bounded-water-phase.md)
 - [ADR Template](./adr-template.md)

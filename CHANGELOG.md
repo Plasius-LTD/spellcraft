@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.5.0] - 2027-01-02
+
+- **Added**
   - Add createSpellComposer for ordered learned layers and one-use spell reviews.
   - Resolve finite wet-surface cold/warm impacts with conservative liquid/ice conversion, absolute-clock recovery and host replay fencing (#2655, #2661).
 
@@ -305,3 +319,4 @@ All notable changes to this project will be documented in this file.
 [0.2.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.2.0
 [0.3.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.3.0
 [0.4.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.4.0
+[0.5.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.5.0

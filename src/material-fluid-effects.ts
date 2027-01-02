@@ -94,7 +94,8 @@ function copyProjection(p:MaterialFluidProjectionV1):MaterialFluidProjectionV1{
  check(cells.reduce((total,c)=>total+c.materialUnits,p.availableMaterialUnits)<=maxUnits);
  return result;
 }
-function copySnapshot(s:MaterialFluidWorldSnapshotV1):MaterialFluidWorldSnapshotV1{
+/** Validate and copy a persisted projection before the host reuses it. */
+export function restoreMaterialFluidWorldSnapshotV1(s:MaterialFluidWorldSnapshotV1):MaterialFluidWorldSnapshotV1{
  data(s,baseKeys);check(s.schemaVersion===1);check(s.kind==="material-fluid");checkIds([s.actorId,s.targetId]);
  checkInts([s.revision,s.atMs,s.lastSequence,s.lastCastRevision]);
  if(s.lastDecisionId!==null)check(id(s.lastDecisionId));
@@ -190,7 +191,7 @@ function waterSettlement(s:MaterialFluidWorldSnapshotV1,p:MaterialFluidEffectPro
  * must CAS actor, underlying inventory/placement/boundary/fluid/vessel revisions,
  * projection and decision receipt together; a failed check writes nothing. */
 export function prepareMaterialFluidWorldEffectV1(snapshot:MaterialFluidWorldSnapshotV1,request:MaterialFluidActivationV1):MaterialFluidWorldSnapshotV1{
- const s=copySnapshot(snapshot);
+ const s=restoreMaterialFluidWorldSnapshotV1(snapshot);
  data(request,["schemaVersion","expectedRevision","resultingRevision","atMs","sequence","decisionId","profile","before","cast","admission","contact","receipt"]);
  fence(s,request);check(request.atMs===s.atMs,"stale-clock");
  check(integer(request.sequence,1));check(id(request.decisionId));check(request.sequence>s.lastSequence,"stale-cast");check(request.decisionId!==s.lastDecisionId,"stale-cast");

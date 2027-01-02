@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {createSpellcraftEngine,prepareMaterialFluidWorldEffectV1,WorldEffectError,
+import {createSpellcraftEngine,prepareMaterialFluidWorldEffectV1,restoreMaterialFluidWorldSnapshotV1,WorldEffectError,
  type MaterialFluidProjectionV1,type MaterialFluidWorldSnapshotV1,type MaterialFluidCellV1,type MaterialFluidActivationV1,type MaterialFluidEffectProfileV1,type SpellcraftDeclaration,type SpellcraftCaster} from "../src/index.js";
 const empty=(waterUnits=0):MaterialFluidCellV1=>({solid:false,waterUnits,placementId:null,ownerActorId:null,materialId:null,materialUnits:0});
 const block=(ownerActorId="actor",placementId="block"):MaterialFluidCellV1=>({solid:true,waterUnits:0,placementId,ownerActorId,materialId:"stone",materialUnits:2});
@@ -36,7 +36,8 @@ describe("verified material and fluid preparation",()=>{
   expect(next.projection.cells[1]).toEqual(block());expect(base.cells[1]).toEqual(empty());
   expect(Object.isFrozen(next.projection.cells[1])).toBe(true);expect(Object.isFrozen(next.projection.cells)).toBe(true);
   expect(run(state,p)).toEqual(next);reject(()=>run(next,p),"stale-revision");
-  const restored=JSON.parse(JSON.stringify(next)) as MaterialFluidWorldSnapshotV1;
+  const restored=restoreMaterialFluidWorldSnapshotV1(JSON.parse(JSON.stringify(next)) as MaterialFluidWorldSnapshotV1);
+  expect(Object.isFrozen(restored.projection.cells[1])).toBe(true);
   const removed=run(restored,cast(restored,salvage,materialNext(restored.projection,false),"salvage",[1]));
   expect(removed.projection.availableMaterialUnits).toBe(2);expect(removed.projection.cells).toEqual(base.cells);expect(removed.projection.boundaryRevision).toBe(2);expect(removed.projection.vesselRevision).toBe(0);
  });

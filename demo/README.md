@@ -24,3 +24,25 @@ synthetic actor grants and rates, not game authorization. Run
 `node world-effects-native-consumer.mjs`. The receipt covers actual native
 contact, finite vitality, swept voxel movement on anchor cancellation/expiry,
 native occlusion-aware perception, and a lost-ACK save/reopen per effect.
+
+## Independent native material/fluid world-effect consumer
+
+Copy `material-fluid-native-host.ts`, `material-fluid-native-consumer.mjs`,
+`material-fluid-gpu-browser.mjs`, `material-fluid-gpu.html` and
+`material-fluid-gpu-proof.mjs` into the same disposable consumer described
+above. In addition to the listed native packages, install exact published
+`@plasius/game-inventory@0.1.0`, `@plasius/gpu-fluid@0.3.0` and
+`@plasius/game-audio-spatial@0.3.2`. Run
+`node material-fluid-native-consumer.mjs` and
+`SPELLCRAFT_ENTRY=cjs node material-fluid-native-consumer.mjs` with Node24.
+The actual inventory and boundary/volume ports prepare the projection before
+the Spellcraft checker validates it, and the synthetic host CAS accepts both
+together. Four lost-ACK restart trials cover place, salvage, water draw and
+release. Native collision, acoustic and water surface/transport outcomes are
+checked against actual geometry, not a placeholder state.
+
+With local esbuild, Playwright and physical Chrome WebGPU, additionally run
+`esbuild material-fluid-gpu-browser.mjs --bundle --platform=browser --format=esm --target=es2022 --outfile=gpu-bundle.mjs`
+then `node material-fluid-gpu-proof.mjs`. Set PLAYWRIGHT_MODULE to a local
+Playwright module if necessary. The browser fetches only the local fixture,
+with real adapter and published GPU transport vs CPU equality.

@@ -491,3 +491,19 @@ receipt in the host's real CAS; discard if any actual native or storage gate
 fails. Use restore helpers to validate serialized snapshots, never treat
 saved client shape as authority. No authored ID/rate or live grant is
 introduced. See [ADR-0013](docs/adrs/adr-0013-spatial-burn-zone-effects.md).
+
+### Finite sustained Vitality regeneration
+
+The interpretation matrix's Vitality + Sustain regeneration is distinct from
+instantaneous restoration: one genuine learned cast admits a finite current
+window and host-approved thread reservation; no healing occurs until actual
+simulation time passes. Integer source stock transfers only to missing living
+health at the host-approved rate, preserving total source plus transferred
+units. Full health spends nothing, with the thread held until expiry; actual
+later health changes can be treated only in subsequent elapsed time. Host must
+advance to the injury timestamp and provide independently verified current
+external health receipt (no package damage/health authority or resurrection).
+Depletion/death/cancel/expiry release exactly this effect's threads and no
+committed cast refund. No default canonical rate, price, ID or entitlement is
+introduced. Persist the actual actor, target, source and durable operation
+receipt together under host CAS.

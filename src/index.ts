@@ -478,3 +478,5 @@ export type { RepulsionWorldEffectV1, SilenceEnvelopeV1, SilenceWorldEffectV1, S
 export { prepareBurnZoneV1, restoreBurnZoneWorldSnapshotV1, advanceBurnZoneV1, cancelBurnZoneV1 } from "./burn-zone-effects.js";
 export type { BurnZoneProfileV1, BurnZoneContactV1, ActiveBurnZoneV1, BurnZoneWorldSnapshotV1, BurnZoneActivationV1, BurnZoneAdvanceV1, BurnZoneCancelV1 } from "./burn-zone-effects.js";
 export type { PositionMmV1 } from "./spatial-field-common.js";
+export {restoreRegenerationWorldV1,prepareRegenerationWorldV1,advanceRegenerationWorldV1,applyRegenerationHealthReceiptV1,cancelRegenerationWorldV1} from "./regeneration-world-effects.js";
+export type {RegenerationActiveV1,RegenerationWorldSnapshotV1,RegenerationProfileV1,RegenerationActivationV1,RegenerationHealthReceiptV1} from "./regeneration-world-effects.js";

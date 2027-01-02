@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 - **Added**
   - Prepare finite anchored coherence fields with exact local active/buffered conservation, fixed reviewed coverage and thread lifetime (#71).
   - Prepare finite Vitality restoration, timed Spatial anchoring and finite EM illumination with current learned cast and aggregate world revision fences.
+  - Prepare finite sustained Vitality regeneration with independently verified external health updates and exact thread/resource lifecycle.
   - Prepare checked finite material placement/salvage and water-vessel transfer from authoritative inventory, occupied voxel and fluid receipts.
   - Prepare bounded native spatial repulsion, finite emitter-local silence and dynamic anchored burn-zone entries/exits using existing material settlement.
 

@@ -215,6 +215,32 @@ Initialise each target with targetId, atMs, sequence 0, health, fuelMs and burnM
 
 Only call this API with trusted host data. The host must enforce the existing capabilities, order events, and atomically store the settlement, target state and retry receipt. Return the previous receipt on duplicate requests. A new sequence for the same command would defeat replay protection. On reconnect advance from the last stored clock without replaying ignition audio. See [design and scope](docs/design/material-response.md).
 
+### Academy spell draft editor (no casting)
+
+Use `createSpellDraftEditor(editionRevision, templates, limits?)` with the
+existing trusted registered SpellForm declarations and ordered components.
+The host resolves the current Evolution IV and academy readiness, the existing
+Spellcraft access/handoff, the companion feature and capability decisions, the
+allowed template IDs, learned component IDs, current actor/root revision and
+MCC stats. A local template choice supplies only the exact edition/template
+revision and ordered component IDs. `listTemplates(current)` shows available
+approved templates. `preview(selection, current)` validates a complete allowed
+selection and describes compiler-derived cost/range/duration without a target,
+learned spell ID, casting resource settlement or world mutation.
+
+Explicit `save(review, selection, current)` consumes its original preview and
+revalidates current actor, edition, readiness, selection and parameters. A valid
+result is an inert save candidate, not a learned spell, skill award, cast
+proposal or persistence receipt. The host must atomically store that candidate
+against its expected revisions and use a separate authorized academy grant
+before the execution engine recognizes the learned spell. Missing detail,
+unsupported/forged components, changed template and withdrawn readiness fail
+closed. Do not persist/replay the in-process preview object. No new spell
+grammar, authored cost or canonical threshold is added.
+
+See [ADR-0008](docs/adrs/adr-0008-authoring-only-draft-editor.md). The existing
+learned composition and Stage I authored casting stay unchanged.
+
 ### Learned composition
 
 Register each authored form with `createSpellComposer(forms, limits?)`. Supply the same host-controlled `SpellcraftEngineLimits` as the cast engine for complete knowledge and target snapshots. Omitting them preserves the engine defaults. Flatten its ordered

@@ -29,7 +29,7 @@ const reject = (reason: SpellcraftRejected["reason"]): SpellcraftRejected => ({
   status: "rejected",
   reason,
 });
-function valid(key: string) {
+export function validSpellComponentId(key: unknown): key is string {
   return (
     typeof key === "string" && /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,63}$/.test(key)
   );
@@ -39,12 +39,17 @@ function signature(parts: readonly string[]) {
     !Array.isArray(parts) ||
     !parts.length ||
     parts.length > 64 ||
-    !parts.every(valid)
+    !parts.every(validSpellComponentId)
   )
     return "";
   return JSON.stringify(parts);
 }
-export function createSpellComposer(
+export function orderedSpellComponents(layers: SpellForm["layers"]) {
+  return layers.flatMap((l) => [l.principle, l.behaviour, l.carrier, l.control]);
+}
+
+/** Internal shared compiler registration; package root exposes only the public editors. */
+export function compileSpellForms(
   forms: readonly SpellForm[],
   limits?: SpellcraftEngineLimits,
 ) {
@@ -67,7 +72,7 @@ export function createSpellComposer(
     )
       throw Error("Invalid form");
     const key = signature(
-      layers.flatMap((l) => [l.principle, l.behaviour, l.carrier, l.control]),
+      orderedSpellComponents(layers),
     );
     if (!key || registry.has(key))
       throw Error("Invalid or ambiguous composition");
@@ -77,6 +82,10 @@ export function createSpellComposer(
       maximumFatigue,
     });
   }
+  return { engine, registry };
+}
+export function createSpellComposer(forms: readonly SpellForm[], limits?: SpellcraftEngineLimits) {
+  const { engine, registry } = compileSpellForms(forms, limits);
   const tickets = new WeakMap<SpellcraftProposal, string>();
   function evaluate(study: SpellStudy, parts: readonly string[], cast: Cast) {
     const form = registry.get(signature(parts));

@@ -466,3 +466,4 @@ export { advanceSpellMaterial, resolveSpellImpact, advanceSpellWaterPhase, resol
 export type { SpellMaterialProfile, SpellMaterialState, SpellImpact, SpellImpactResult, SpellWaterPhaseProfile, SpellWaterPhaseState, SpellWaterImpactResult } from "./material.js";
 export {createSpellComposer,type SpellStudy,type SpellForm} from "./composition.js";
 export { createSpellDraftEditor, type SpellDraftTemplate, type SpellDraftContext, type SpellDraftSelection, type SpellDraftDefinition, type SpellDraftPreview, type SpellDraftSave } from "./draft.js";
+export { createSpellbook, type SpellbookAuthorityReceipt, type SpellbookDefinitionRevision, type SpellbookEntry, type SpellbookSnapshot, type SpellbookContext, type SpellbookPreparation } from "./spellbook.js";

@@ -402,6 +402,24 @@ after copying that demo script alongside the generated native-batches.json.
 The fixture declaration, radius, rates and values are synthetic only,
 never registration or game-balance proposals.
 
+### Mobile self-attached coherence aura
+
+The additive mobile region wraps the same validated environmental ledger with
+the authoritative host body revision and millimetre position. The canonical
+self-attached Mantle reserves two sustained threads; numeric radius, finite
+rate/capacity, duration and compact cast cost remain explicit trusted host
+inputs, never class-derived defaults. The host supplies a genuine committed
+self-targeted cast and verified loaded-world body move. A move settles the
+previous coverage through the current host clock, restores each departing
+cell's own buffered intensity, preserves overlap and begins new coverage only
+at the new position; no retroactive reduction, relocation or destruction of
+chaos. Same-clock moves still advance the aggregate revision once. Expiry or
+cancel returns local buffers and only this aura's threads, with no cast refund.
+Missing/blocked paths, stale body or region, and fixed/non-self fields reject.
+Persist the body transition, actor cost, region and operation receipt together
+using the host's authoritative CAS; this port neither moves a body nor supplies
+a collision or canonical spell registration. See ADR-0010.
+
 ### Finite world effect preparations
 
 Use `prepareWorldEffectV1(snapshot, request)` for a bounded Vitality

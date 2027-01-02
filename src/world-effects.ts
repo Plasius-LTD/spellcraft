@@ -3,7 +3,7 @@ import type { SpellcraftAdmission, SpellcraftCaster, SpellcraftCommitted } from 
 /** An aggregate, host-owned resource and current target snapshot. Its revision
  * covers both; the host must compare and swap it with the actor and decision
  * journal, never overwrite a separately updated stock/body from this result. */
-interface WorldEffectBaseV1 {
+export interface WorldEffectBaseV1 {
  readonly schemaVersion:1;
  readonly actorId:string;
  readonly targetId:string;
@@ -33,7 +33,7 @@ export interface IlluminationWorldEffectV1 extends WorldEffectBaseV1 {
  readonly activeUntilMs:number;
 }
 export type WorldEffectSnapshotV1=VitalityWorldEffectV1|AnchorWorldEffectV1|IlluminationWorldEffectV1;
-interface ProfileBase { readonly spellId:string; readonly effectId:string }
+export interface ProfileBase { readonly spellId:string; readonly effectId:string }
 export type WorldEffectProfileV1=
  | (ProfileBase&{readonly kind:"vitality";readonly maxUnits:number})
  | (ProfileBase&{readonly kind:"anchor"})
@@ -84,8 +84,8 @@ const maxUnits=1_000_000_000,maxDurationMs=3_600_000;
 const baseKeys=["schemaVersion","actorId","targetId","revision","atMs","lastSequence","lastCastRevision","lastDecisionId","kind"] as const;
 const tickKeys=["schemaVersion","expectedRevision","resultingRevision","atMs"] as const;
 function fail(code:WorldEffectErrorCode):never {throw new WorldEffectError(code);}
-function check(value:unknown,code:WorldEffectErrorCode="invalid-input"):asserts value {if(!value)fail(code);}
-function data(value:unknown,keys:readonly string[]):void {
+export function check(value:unknown,code:WorldEffectErrorCode="invalid-input"):asserts value {if(!value)fail(code);}
+export function data(value:unknown,keys:readonly string[]):void {
  check(value!==null&&typeof value==="object"&&!Array.isArray(value));
  check([Object.prototype,null].includes(Object.getPrototypeOf(value)));
  check(Reflect.ownKeys(value).length===keys.length);
@@ -101,16 +101,16 @@ function kind(value:unknown):WorldEffectSnapshotV1["kind"] {
  const k:unknown=descriptor.value;
  check(k==="vitality"||k==="anchor"||k==="illumination");return k;
 }
-function id(value:unknown){return typeof value==="string"&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/.test(value);}
-function integer(value:unknown,min=0,max=Number.MAX_SAFE_INTEGER):value is number {
+export function id(value:unknown){return typeof value==="string"&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/.test(value);}
+export function integer(value:unknown,min=0,max=Number.MAX_SAFE_INTEGER):value is number {
  return typeof value==="number"&&Number.isSafeInteger(value)&&value>=min&&value<=max;
 }
 function finite(value:unknown,min:number,max:number):value is number{
  return typeof value==="number"&&Number.isFinite(value)&&value>=min&&value<=max;
 }
-function checkIds(values:readonly unknown[]){for(const value of values)check(id(value));}
-function checkInts(values:readonly unknown[],min=0,max=Number.MAX_SAFE_INTEGER){for(const value of values)check(integer(value,min,max));}
-function checkFlags(values:readonly unknown[]){for(const value of values)check(typeof value==="boolean");}
+export function checkIds(values:readonly unknown[]){for(const value of values)check(id(value));}
+export function checkInts(values:readonly unknown[],min=0,max=Number.MAX_SAFE_INTEGER){for(const value of values)check(integer(value,min,max));}
+export function checkFlags(values:readonly unknown[]){for(const value of values)check(typeof value==="boolean");}
 function copySnapshot(s:WorldEffectSnapshotV1):WorldEffectSnapshotV1 {
  const k=kind(s);
  if(k==="vitality"){
@@ -157,7 +157,7 @@ function checkCaster(c:SpellcraftCaster){
  check(id(c.actorId));checkInts([c.revision,c.focusEpoch]);checkInts([c.memory,c.power,c.concurrency],1,20);
  check(integer(c.mastery,0,10000));check(finite(c.reserve,-1e6,1e6));check(finite(c.chaos,0,10000));checkKnown(c.knownSpellIds);
 }
-function fence(s:WorldEffectSnapshotV1,r:WorldEffectAdvanceV1){
+export function fence(s:WorldEffectBaseV1,r:WorldEffectAdvanceV1){
  check(r.schemaVersion===1);checkInts([r.expectedRevision,r.resultingRevision,r.atMs]);
  check(r.expectedRevision===s.revision,"stale-revision");
  check(r.resultingRevision===s.revision+1,"stale-revision");
@@ -169,7 +169,11 @@ function checkActivation(s:WorldEffectSnapshotV1,r:WorldEffectActivationV1){
  check(integer(r.sequence,1));check(id(r.decisionId));
  check(r.sequence>s.lastSequence,"stale-cast");check(r.decisionId!==s.lastDecisionId,"stale-cast");
  checkProfile(r.profile);
- data(r.admission,["featureFlagEnabled","capabilityAllowed","cancelled"]);checkFlags([r.admission.featureFlagEnabled,r.admission.capabilityAllowed,r.admission.cancelled]);
+ validateWorldEffectCastAuthority(s,r,r.profile,s.kind===r.profile.kind);
+}
+export type WorldEffectCastAuthorityV1=Pick<WorldEffectActivationV1,"before"|"cast"|"admission"|"contact">;
+/** Internal common trusted-host receipt validation; root exports remain explicit. */
+export function validateWorldEffectCastAuthority(s:WorldEffectBaseV1,r:WorldEffectCastAuthorityV1,profile:ProfileBase,kindMatches:boolean){ data(r.admission,["featureFlagEnabled","capabilityAllowed","cancelled"]);checkFlags([r.admission.featureFlagEnabled,r.admission.capabilityAllowed,r.admission.cancelled]);
  check(r.admission.featureFlagEnabled&&r.admission.capabilityAllowed,"not-authorized");check(!r.admission.cancelled,"cancelled");
  data(r.contact,["actorId","targetId","worldRevision","atMs","distance","visible","eligible"]);
  checkIds([r.contact.actorId,r.contact.targetId]);checkInts([r.contact.worldRevision,r.contact.atMs]);check(finite(r.contact.distance,0,1e6));checkFlags([r.contact.visible,r.contact.eligible]);
@@ -181,9 +185,9 @@ function checkActivation(s:WorldEffectSnapshotV1,r:WorldEffectActivationV1){
  checkCaster(r.cast.caster);data(r.cast.effect,["effectId","targetId","range","seconds","unstable"]);
  const {caster:after,effect,cost}=r.cast,before=r.before;
  checkIds([effect.effectId,effect.targetId]);check(finite(effect.range,0,1e6));check(finite(effect.seconds,0,3600));checkFlags([effect.unstable]);check(finite(cost,0,10000));
- check(before.actorId===s.actorId&&after.actorId===s.actorId&&effect.targetId===s.targetId&&effect.effectId===r.profile.effectId&&s.kind===r.profile.kind,"identity-mismatch");
+ check(before.actorId===s.actorId&&after.actorId===s.actorId&&effect.targetId===s.targetId&&effect.effectId===profile.effectId&&kindMatches,"identity-mismatch");
  check(before.revision>=s.lastCastRevision&&after.revision===before.revision+1,"stale-cast");
- check(before.knownSpellIds.includes(r.profile.spellId)&&after.knownSpellIds.includes(r.profile.spellId),"not-authorized");
+ check(before.knownSpellIds.includes(profile.spellId)&&after.knownSpellIds.includes(profile.spellId),"not-authorized");
  const known=new Set(before.knownSpellIds);
  check(after.knownSpellIds.length===known.size&&after.knownSpellIds.every(id=>known.has(id)),"stale-cast");
  check(after.focusEpoch===before.focusEpoch&&after.memory===before.memory&&after.power===before.power&&after.concurrency===before.concurrency&&after.mastery>=before.mastery,"stale-cast");

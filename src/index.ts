@@ -480,3 +480,5 @@ export type { BurnZoneProfileV1, BurnZoneContactV1, ActiveBurnZoneV1, BurnZoneWo
 export type { PositionMmV1 } from "./spatial-field-common.js";
 export {restoreCognitiveWakefulnessV1,prepareCognitiveWakefulnessV1,advanceCognitiveWakefulnessV1,cancelCognitiveWakefulnessV1,cognitiveAwakeV1,canObserveWithCognitiveWakefulnessV1} from "./cognitive-world-effects.js";
 export type {CognitiveWakefulnessSnapshotV1,CognitiveWakefulnessProfileV1,CognitiveWakefulnessActivationV1,CognitiveNaturalStateV1,CognitiveObservationContactV1} from "./cognitive-world-effects.js";
+export {restoreRegenerationWorldV1,prepareRegenerationWorldV1,advanceRegenerationWorldV1,applyRegenerationHealthReceiptV1,cancelRegenerationWorldV1} from "./regeneration-world-effects.js";
+export type {RegenerationActiveV1,RegenerationWorldSnapshotV1,RegenerationProfileV1,RegenerationActivationV1,RegenerationHealthReceiptV1} from "./regeneration-world-effects.js";

@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
-  - (placeholder)
+  - Prepare finite sustained Vitality regeneration with independently verified external health updates and exact thread/resource lifecycle.
 
 - **Changed**
   - (placeholder)

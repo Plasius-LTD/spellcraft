@@ -60,3 +60,19 @@ structure. Independent installed package proof must use true native target
 contact and actual movement/perception ports with persisted host CAS and
 exactly-once replay. Passing package tests alone does not imply a published
 playable game or complete spell catalogue.
+
+### Sustained Vitality regeneration extension
+
+Unlike instantaneous restoration, canonical Vitality + Sustain regeneration
+keeps an independently reviewed finite rate, lifetime and thread reservation.
+A genuine learned cast prepares the active interval without immediate healing.
+Only elapsed simulation milliseconds transfer available finite source units to
+missing living health. Full targets consume no source, but retain the active
+reservation until expiry. Actual later independently authorized health
+changes must be presented at the exact already-advanced clock with the
+current health revision and trusted before/after receipt. They are not
+fabricated by this reducer and cannot receive retroactive treatment. Death
+or depletion terminates the effect, and cancellation/expiry releases only the
+effect's reserved threads without refunding prior committed casting cost.
+The actor, body/source state and receipt remain a single trusted host CAS;
+no inferred canonical rate/price, progression, injury engine or resurrection.

@@ -152,7 +152,7 @@ function checkKnown(a:readonly string[]){
  }
  check(new Set(a).size===a.length);
 }
-function checkCaster(c:SpellcraftCaster){
+export function checkCaster(c:SpellcraftCaster){
  data(c,["actorId","revision","focusEpoch","reserve","chaos","mastery","memory","power","concurrency","knownSpellIds"]);
  check(id(c.actorId));checkInts([c.revision,c.focusEpoch]);checkInts([c.memory,c.power,c.concurrency],1,20);
  check(integer(c.mastery,0,10000));check(finite(c.reserve,-1e6,1e6));check(finite(c.chaos,0,10000));checkKnown(c.knownSpellIds);

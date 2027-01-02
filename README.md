@@ -458,3 +458,36 @@ independently; actual component CAS and authentic receipt/decision journal
 remain the host's responsibility. `restoreMaterialFluidWorldSnapshotV1`
 validates and copies persisted projections for revalidation. No authored spell,
 cost or live grant is introduced. See [ADR-0012](docs/adrs/adr-0012-finite-material-fluid-effects.md).
+
+### Native spatial plans and dynamic anchored burning
+
+`prepareSpatialWorldEffectV1` checks a trusted host's actual collision-prepared
+repulsion path or finite emitter-local silence profile. Repulsion checks
+current body and aggregate revisions, bounded exact integer-millimetre
+collinearity, positive progress, loaded swept path and clear endpoint. The host
+owns the actual native collision query and must reject an anchored body,
+missing tiles or invalid occupancy before committing the checked position.
+It is not a general force/impulse solver. Silence stores a reviewed finite
+local attenuation envelope with a nontrivial acoustic change and bounded
+duration; actual spatial audio/perception uses the current emitter transform
+and native collision acoustic path. No global audio or microphone controls.
+`advanceSpatialSilenceV1` and `cancelSpatialSilenceV1` clear only that envelope.
+
+`prepareBurnZoneV1` starts a fixed native anchor, with an explicit finite
+reserved thread count and reviewed coverage, from a genuine committed cast.
+On each `advanceBurnZoneV1`, advance all admitted material clocks through
+the existing material engine, then apply one matching impact to newly entered
+eligible native contacts within radius. Existing contacts and still-burning
+reentrants do not refresh fire. Exit is not healing or undoing damage already
+applied; expiry, anchor loss or `cancelBurnZoneV1` releases only the reserved
+threads. The trusted host supplies actual current native contacts and
+authoritative material roster; no new fire solver or full canonical
+projectile/decay stage chain is declared.
+
+These pure preparations share the current learned cast/contact/actor
+validator and revision fences. Commit actual actor cost, current body or
+material state, thread/field state, profile revision and durable decision
+receipt in the host's real CAS; discard if any actual native or storage gate
+fails. Use restore helpers to validate serialized snapshots, never treat
+saved client shape as authority. No authored ID/rate or live grant is
+introduced. See [ADR-0013](docs/adrs/adr-0013-spatial-burn-zone-effects.md).

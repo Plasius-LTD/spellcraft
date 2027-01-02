@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.7.0] - 2027-01-02
+
+- **Added**
   - Prepare finite anchored coherence fields with exact local active/buffered conservation, fixed reviewed coverage and thread lifetime (#71).
   - Prepare self-attached mobile coherence with verified current body movement, moving finite coverage, conserved local buffer and exact expiry/cancel; normalize exact integer millisecond duration.
   - Prepare finite Vitality restoration, timed Spatial anchoring and finite EM illumination with current learned cast and aggregate world revision fences.
@@ -341,3 +355,4 @@ All notable changes to this project will be documented in this file.
 [0.4.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.4.0
 [0.5.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.5.0
 [0.6.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.6.0
+[0.7.0]: https://github.com/Plasius-LTD/spellcraft/releases/tag/v0.7.0

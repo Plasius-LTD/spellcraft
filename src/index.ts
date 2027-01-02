@@ -471,3 +471,5 @@ export { createSpellbook, type SpellbookAuthorityReceipt, type SpellbookDefiniti
 export * from "./coherence-field.js";
 export { prepareWorldEffectV1, advanceWorldEffectV1, cancelWorldEffectV1, WorldEffectError } from "./world-effects.js";
 export type { WorldEffectSnapshotV1, VitalityWorldEffectV1, AnchorWorldEffectV1, IlluminationWorldEffectV1, WorldEffectProfileV1, WorldEffectContactV1, WorldEffectActivationV1, WorldEffectAdvanceV1, WorldEffectCancelV1, WorldEffectErrorCode } from "./world-effects.js";
+export { prepareMaterialFluidWorldEffectV1, restoreMaterialFluidWorldSnapshotV1 } from "./material-fluid-effects.js";
+export type { MaterialFluidCellV1, MaterialFluidProjectionV1, MaterialFluidWorldSnapshotV1, MaterialFluidEffectProfileV1, MaterialFluidPreparedReceiptV1, MaterialFluidActivationV1 } from "./material-fluid-effects.js";

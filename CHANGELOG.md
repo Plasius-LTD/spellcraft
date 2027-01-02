@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 - **Added**
   - Prepare finite anchored coherence fields with exact local active/buffered conservation, fixed reviewed coverage and thread lifetime (#71).
+  - Prepare finite Vitality restoration, timed Spatial anchoring and finite EM illumination with current learned cast and aggregate world revision fences.
 
 - **Changed**
   - (placeholder)

@@ -12,3 +12,5 @@
 
 - [ADR 0009: Evidence-bound learned spellbook preparation](adr-0009-evidence-bound-spellbook.md)
 - [ADR-0010: Anchored coherence field](./adr-0010-anchored-coherence-field.md)
+
+- [ADR-0011: Finite world effect preparations](./adr-0011-finite-world-effects.md)
